@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hale &amp; Crown Dental Laboratory | Crowns, bridges and implant work for UK practices</title>
+<meta name="description" content="A UK dental laboratory making zirconia and e.max crowns, bridges, implant restorations and dentures for dental practices, with free courier collection.">
+<meta property="og:title" content="Hale & Crown Dental Laboratory">
+<meta property="og:description" content="Crowns that match on the first fit. Concept site by PixelWise Web Solutions.">
+<meta property="og:image" content="https://skarak1812.github.io/pixelwise-samples/dental/og.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --zirconia:#F5F3EF;
+  --ink:#132625;
+  --ink-soft:#4E5F5C;
+  --line:#DCE2DE;
+  --teal:#1C6B66;
+  --teal-deep:#0F3B3A;
+  --forest:#0F3B3A;
+  --forest-2:#174D4A;
+  --sage:#DCE6E1;
+  --champagne:#C6A667;
+  --a1:#F3EBDD;--a2:#EEE2CD;--a3:#E7D6BA;--a35:#DFCAA8;--a4:#D5BC95;
+  --b1:#F4EEDF;--b2:#EDE3C8;--c1:#E6DFCD;--c2:#DDD3BC;--d2:#E3D8C4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--zirconia);color:var(--ink);font:400 1.0625rem/1.65 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.sans,nav,button,.btn,label,input,select,textarea,table{font-family:"Instrument Sans",system-ui,sans-serif}
+a{color:var(--teal-deep)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+/* demo ribbon */
+.demo{background:#0B2B2A;color:#fff;font:500 .875rem/1.4 "Instrument Sans",sans-serif;text-align:center;padding:9px 16px}
+.demo a{color:#E2CF9F}
+
+header{border-bottom:1px solid var(--line);background:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo svg{flex:none}
+.logo b{font:700 1.15rem/1 "Instrument Sans",sans-serif;letter-spacing:-.01em}
+.logo span{display:block;font:500 .75rem/1.3 "Instrument Sans",sans-serif;color:var(--ink-soft)}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--teal-deep)}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:6px;border:0;cursor:pointer}
+.btn:hover{background:var(--teal-deep)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.menu-btn{display:none}
+
+/* hero */
+.hero{padding:72px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 24px}
+.hero p.lede{font-size:1.25rem;line-height:1.55;color:var(--ink-soft);max-width:34ch;margin:0 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+
+/* 3D crown viewer: the signature element */
+.hero{background:radial-gradient(120% 90% at 75% 40%,var(--forest-2) 0%,var(--forest) 60%);color:#EEF3F0}
+.hero h1{color:#F5F3EF}
+.hero p.lede{color:#BFD3CC}
+.hero .btn{background:var(--champagne);color:#132625}
+.hero .btn:hover{background:#D8BC82}
+.hero .btn.ghost{background:transparent;color:#F5F3EF;box-shadow:inset 0 0 0 1.5px #F5F3EF80}
+.hero .btn.ghost:hover{background:#F5F3EF;color:var(--forest)}
+.viewer{position:relative;height:440px;cursor:grab;touch-action:none}
+.viewer:active{cursor:grabbing}
+.viewer canvas{display:block;width:100%!important;height:100%!important}
+.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:500 .85rem/1 "Instrument Sans",sans-serif;color:#9DB8B0;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;border:1px solid #F5F3EF33;background:#F5F3EF0F;color:#EEF3F0;font:600 .85rem/1 "Instrument Sans",sans-serif;cursor:pointer}
+.chip i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.chip[aria-pressed="true"]{border-color:var(--champagne);background:#C6A66726}
+.shade-read{font:500 .95rem/1.5 "Instrument Sans",sans-serif;color:#BFD3CC;margin:14px 0 0;min-height:3em}
+.shade-read b{color:#F5F3EF}
+.trust{border-top:1px solid #F5F3EF26;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{padding:22px 24px 26px;border-left:1px solid #F5F3EF26;font:500 .95rem/1.4 "Instrument Sans",sans-serif;color:#9DB8B0}
+.trust div:first-child{border-left:0;padding-left:0}
+.trust b{display:block;font-size:1.5rem;color:var(--champagne);font-weight:700;letter-spacing:-.02em;margin-bottom:2px}
+
+section{padding:96px 0}
+h2{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;font-weight:700}
+.intro{max-width:58ch;color:var(--ink-soft);margin:0 0 48px}
+
+/* work list */
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--forest)}
+.item{padding:32px 32px 36px 0;border-bottom:1px solid var(--line)}
+.item:nth-child(even){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
+.item h3{font-size:1.4rem;letter-spacing:-.02em;margin:0 0 8px}
+.item p{margin:0 0 14px;color:var(--ink-soft);max-width:44ch}
+.item ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font:500 .85rem/1 "Instrument Sans",sans-serif}
+.item li{background:var(--sage);border-color:transparent!important;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+
+/* process: a real sequence, so numbered */
+.process{background:var(--forest);color:#E8EFEC}
+.process h2{color:#fff}
+.process .intro{color:#AFC6BF}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:28px 22px 0 0;border-top:1px solid #2D625E;position:relative}
+.steps li::before{content:counter(s);display:block;font:700 2.6rem/1 "Instrument Sans",sans-serif;color:var(--champagne);margin-bottom:18px}
+.steps h3{color:#fff;font-size:1.1rem;margin:0 0 8px}
+.steps p{margin:0;font-size:.98rem;color:#AFC6BF}
+.steps .day{display:block;margin-top:14px;font:600 .85rem/1 "Instrument Sans",sans-serif;color:#E2CF9F}
+
+/* turnaround table */
+table{width:100%;border-collapse:collapse;font-size:1rem}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink-soft);font-size:.9rem;border-bottom:2px solid var(--forest)}
+td:first-child,th:first-child{padding-left:0}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.tbl-note{font:500 .9rem/1.5 "Instrument Sans",sans-serif;color:var(--ink-soft);margin-top:18px}
+
+/* send a case */
+.case{background:#fff;border-top:1px solid var(--line)}
+.case-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
+.case aside p{color:var(--ink-soft)}
+.case aside .contact{font:500 1rem/1.8 "Instrument Sans",sans-serif;color:var(--ink);margin-top:28px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input,select,textarea{width:100%;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--zirconia);color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px #0E7C8633}
+textarea{min-height:110px;resize:vertical}
+.form-msg{grid-column:1/-1;font:500 .95rem/1.5 "Instrument Sans",sans-serif;color:var(--teal-deep);margin:0;min-height:1.5em}
+
+footer{background:#0B2B2A;color:#AFC6BF;font:400 .9rem/1.6 "Instrument Sans",sans-serif;padding:40px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:#E2CF9F}
+
+@media (max-width:900px){
+  .viewer{height:320px}
+  nav ul{display:none}
+  .hero-grid,.case-grid{grid-template-columns:1fr;gap:32px}
+    .trust{grid-template-columns:1fr 1fr}
+  .trust div:nth-child(3){border-left:0;padding-left:0}
+  .trust div{border-top:1px solid var(--line)}
+  .work{grid-template-columns:1fr}
+  .item,.item:nth-child(even){padding:28px 0;border-left:0}
+  .steps{grid-template-columns:1fr;gap:28px}
+  form{grid-template-columns:1fr}
+  section{padding:72px 0}
+}
+</style>
+</head>
+<body>
+<div class="demo">Concept website built by <a href="https://www.linkedin.com/company/pixelwise-web-solns">PixelWise Web Solutions</a>. Hale &amp; Crown is a fictional lab.</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="Hale and Crown Dental Laboratory, home">
+      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M19 3c-6 0-12 2.5-12 10 0 5 2 8 3 13 1 5 2 9 4.5 9 2.3 0 2.5-6 4.5-6s2.2 6 4.5 6c2.5 0 3.5-4 4.5-9 1-5 3-8 3-13 0-7.5-6-10-12-10z" fill="none" stroke="#0F3B3A" stroke-width="2.2"/><path d="M12 12c2.5-2 11.5-2 14 0" stroke="#C6A667" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+      <div><b>Hale &amp; Crown</b><span>Dental Laboratory, Leeds</span></div>
+    </a>
+    <nav aria-label="Main"><ul><li><a href="#work">Restorations</a></li><li><a href="#process">How it works</a></li><li><a href="#turnaround">Turnaround</a></li></ul></nav>
+    <a class="btn" href="#case">Send a case</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1 id="h1">Crowns that match on the first fit.</h1>
+        <p class="lede">A UK dental laboratory making crowns, bridges, implant work and dentures for practices across England, with free courier collection.</p>
+        <div class="ctas"><a class="btn" href="#case">Send your first case</a><a class="btn ghost" href="#turnaround">See turnaround times</a></div>
+      </div>
+      <div>
+        <div class="viewer" id="viewer" role="img" aria-label="3D model of a zirconia molar crown. Drag to rotate it 360 degrees."><p class="hint">Drag to rotate 360°</p></div>
+        <div class="chips" role="group" aria-label="Preview the crown in a VITA shade">
+          <button class="chip" aria-pressed="true" data-s="A1" data-c="#F1E7D6"><i style="background:#F1E7D6"></i>A1</button>
+          <button class="chip" aria-pressed="false" data-s="A2" data-c="#EADBC1"><i style="background:#EADBC1"></i>A2</button>
+          <button class="chip" aria-pressed="false" data-s="A3" data-c="#E2CCA9"><i style="background:#E2CCA9"></i>A3</button>
+          <button class="chip" aria-pressed="false" data-s="B1" data-c="#F4EDE0"><i style="background:#F4EDE0"></i>B1</button>
+          <button class="chip" aria-pressed="false" data-s="B2" data-c="#ECE0C5"><i style="background:#ECE0C5"></i>B2</button>
+          <button class="chip" aria-pressed="false" data-s="C1" data-c="#E3DCCB"><i style="background:#E3DCCB"></i>C1</button>
+          <button class="chip" aria-pressed="false" data-s="D2" data-c="#E0D4C2"><i style="background:#E0D4C2"></i>D2</button>
+        </div>
+        <p class="shade-read" aria-live="polite"><b>A1</b> is our most-requested shade. Send a photo with the shade tab in frame and we match it under daylight-balanced light.</p>
+      </div>
+    </div>
+    <div class="trust sans">
+      <div><b>5 days</b>Standard crown turnaround</div>
+      <div><b>Free</b>Courier collection in England</div>
+      <div><b>Digital</b>3Shape, iTero and Medit scans accepted</div>
+      <div><b>MHRA</b>Registered custom-made device manufacturer</div>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <h2 id="work-h">What we make</h2>
+    <p class="intro">Every case is made by a named technician, who you can call directly while the work is on the bench.</p>
+    <div class="work">
+      <div class="item"><h3>Crowns and bridges</h3><p>Monolithic and layered zirconia, IPS e.max and PFM, from single units to full-arch bridges.</p><ul><li>Zirconia</li><li>e.max</li><li>PFM</li></ul></div>
+      <div class="item"><h3>Implant restorations</h3><p>Screw-retained and cemented crowns on custom or stock abutments, for all major implant systems.</p><ul><li>Custom abutments</li><li>Screw-retained</li><li>All-on-4</li></ul></div>
+      <div class="item"><h3>Dentures</h3><p>Full and partial acrylic dentures, chrome cobalt frameworks and flexible partials, with try-in stages.</p><ul><li>Full and partial</li><li>Chrome cobalt</li><li>Flexible</li></ul></div>
+      <div class="item"><h3>Digital design only</h3><p>Send an intraoral scan and receive a ready-to-mill STL file, designed by our CAD team.</p><ul><li>STL files</li><li>Same-day design</li><li>Any scanner</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process" aria-labelledby="process-h">
+  <div class="wrap">
+    <h2 id="process-h">How a case moves through the lab</h2>
+    <p class="intro">From the moment we collect your impression or receive a scan, you can track each stage.</p>
+    <ol class="steps">
+      <li><h3>Collect or upload</h3><p>Book a courier, or upload an intraoral scan from your portal.</p><span class="day">Day 0</span></li>
+      <li><h3>Design</h3><p>A technician designs the restoration and checks the margins with you if anything is unclear.</p><span class="day">Day 1</span></li>
+      <li><h3>Mill and finish</h3><p>We mill, sinter, stain and glaze in-house. Nothing is outsourced.</p><span class="day">Days 2 to 3</span></li>
+      <li><h3>Quality check</h3><p>Fit, contacts and shade are checked on the model by a second technician.</p><span class="day">Day 4</span></li>
+      <li><h3>Deliver</h3><p>Disinfected, sealed and couriered back with a lab statement.</p><span class="day">Day 5</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="turnaround" aria-labelledby="turn-h">
+  <div class="wrap">
+    <h2 id="turn-h">Turnaround times</h2>
+    <p class="intro">Working days from the day we receive your case. Rush service is available for crowns.</p>
+    <table>
+      <thead><tr><th scope="col">Restoration</th><th scope="col">Standard</th><th scope="col">Rush</th><th scope="col">Material options</th></tr></thead>
+      <tbody>
+        <tr><td>Single crown</td><td class="num">5 days</td><td class="num">2 days</td><td>Zirconia, e.max, PFM</td></tr>
+        <tr><td>Bridge (3 to 6 units)</td><td class="num">7 days</td><td class="num">4 days</td><td>Zirconia, PFM</td></tr>
+        <tr><td>Implant crown</td><td class="num">8 days</td><td class="num">5 days</td><td>Zirconia on Ti-base</td></tr>
+        <tr><td>Full denture</td><td class="num">10 days</td><td class="num">Not available</td><td>Acrylic</td></tr>
+        <tr><td>Digital design only</td><td class="num">1 day</td><td class="num">Same day</td><td>STL file</td></tr>
+      </tbody>
+    </table>
+    <p class="tbl-note">Times shown are for this concept site and are illustrative.</p>
+  </div>
+</section>
+
+<section id="case" class="case" aria-labelledby="case-h">
+  <div class="wrap case-grid">
+    <aside>
+      <h2 id="case-h">Send your first case</h2>
+      <p>Tell us what you need and we'll arrange collection, or reply with a link to upload your scan. Your first crown is made at a trial price.</p>
+      <p class="contact">0113 000 0000<br>cases@haleandcrown.example</p>
+    </aside>
+    <form id="caseform" novalidate>
+      <div><label for="practice">Practice name</label><input id="practice" name="practice" autocomplete="organization" required></div>
+      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="type">Restoration</label><select id="type" name="type"><option>Single crown</option><option>Bridge</option><option>Implant crown</option><option>Denture</option><option>Digital design only</option></select></div>
+      <div class="full"><label for="notes">Notes for the technician</label><textarea id="notes" name="notes" placeholder="Shade, material, and anything we should know"></textarea></div>
+      <div class="full"><button class="btn" type="submit">Request collection</button></div>
+      <p class="form-msg" id="formmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Hale &amp; Crown Dental Laboratory is a fictional business created as a design concept.</div>
+    <div>Designed and built by <a href="https://www.linkedin.com/company/pixelwise-web-solns">PixelWise Web Solutions</a></div>
+  </div>
+</footer>
+
+<script>
+const notes={"A1":"is our most-requested shade.","A2":"suits most natural dentition in adults.","A3":"is a common match for older patients.","A3.5":"is a warmer, deeper tone.","B1":"is the brightest shade on the guide.","B2":"is a light shade with a yellow cast.","C1":"has a grey undertone.","D2":"is a reddish-grey tone."};
+const read=document.querySelector('.shade-read');
+document.querySelectorAll('.chip').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(o=>o.setAttribute('aria-pressed','false'));
+  t.setAttribute('aria-pressed','true');
+  const s=t.dataset.s;
+  read.innerHTML='<b>'+s+'</b> '+notes[s]+' Send a photo with the shade tab in frame and we match it under daylight-balanced light.';
+  window.dispatchEvent(new CustomEvent('shade',{detail:t.dataset.c}));
+}));
+document.getElementById('caseform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,msg=document.getElementById('formmsg');
+  if(!f.practice.value||!f.name.value||!f.email.value.includes('@')){msg.style.color='#B42318';msg.textContent='Add your practice name, your name and a valid email to request collection.';return;}
+  msg.style.color='';msg.textContent='Collection requested. This is a demo site, so no request was sent.';f.reset();
+});
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="crown.js"></script>
+</body>
+</html>
