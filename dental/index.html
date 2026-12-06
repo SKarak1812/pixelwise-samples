@@ -1,290 +1,438 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hale &amp; Crown Dental Laboratory | Crowns, bridges and implant work for UK practices</title>
-<meta name="description" content="A UK dental laboratory making zirconia and e.max crowns, bridges, implant restorations and dentures for dental practices, with free courier collection.">
-<meta property="og:title" content="Hale & Crown Dental Laboratory">
-<meta property="og:description" content="Crowns that match on the first fit. Concept site by PixelWise Web Solutions.">
-<meta property="og:image" content="https://skarak1812.github.io/pixelwise-samples/dental/og.png">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2423">
+<title>Hale &amp; Crown Dental Laboratory, Leeds | Concept by PixelWise</title>
+<meta name="description" content="A UK dental laboratory making crowns, bridges, implant work and dentures, with free courier collection. A concept website by PixelWise Web Solutions.">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C2423'/%3E%3Cpath d='M9 10c0-3 3-4 7-2 4-2 7-1 7 2 0 4-1 6-2 9-1 3-1 6-3 6s-1-5-2-5-0 5-2 5-2-3-3-6c-1-3-2-5-2-9z' fill='%23F2EBDF'/%3E%3C/svg%3E">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 <style>
+@font-face{font-family:"Fraunces";src:url(fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
-  --zirconia:#F5F3EF;
-  --ink:#132625;
-  --ink-soft:#4E5F5C;
-  --line:#DCE2DE;
-  --teal:#1C6B66;
-  --teal-deep:#0F3B3A;
-  --forest:#0F3B3A;
-  --forest-2:#174D4A;
-  --sage:#DCE6E1;
-  --champagne:#C6A667;
-  --a1:#F3EBDD;--a2:#EEE2CD;--a3:#E7D6BA;--a35:#DFCAA8;--a4:#D5BC95;
-  --b1:#F4EEDF;--b2:#EDE3C8;--c1:#E6DFCD;--c2:#DDD3BC;--d2:#E3D8C4;
+  /* surgery teal, porcelain ivory, one champagne gold */
+  --ink:#0C2423;--deep:#123331;--teal:#174D4A;--paper:#F2EBDF;--porcelain:#F4EEE4;--mute:#A7BDB8;--line:rgba(242,235,223,.14);
+  --gold:#C9A66B;--gold-hi:#E2C48E;--on-paper:#0E2524;--mute-p:#4D6461;--ghost-p:#B9C4BF;--line-p:rgba(14,37,36,.14);
+  --serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.16,1,.3,1);--pad:clamp(20px,4vw,56px)
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--zirconia);color:var(--ink);font:400 1.0625rem/1.65 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.sans,nav,button,.btn,label,input,select,textarea,table{font-family:"Instrument Sans",system-ui,sans-serif}
-a{color:var(--teal-deep)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}ul,ol{list-style:none}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.wrap{width:100%;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.serif{font-family:var(--serif);font-weight:380;letter-spacing:-.025em;line-height:.95;font-variation-settings:"opsz" 144,"SOFT" 60}
+.serif em{font-style:italic;font-weight:340;color:var(--gold-hi)}
+.h2{font-size:clamp(44px,6.2vw,104px)}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15.5px;transition:background .3s,box-shadow .4s,transform .45s var(--out)}
+.btn span{transition:transform .4s var(--out)}.btn:hover{background:var(--gold-hi);box-shadow:0 0 50px 4px rgba(201,166,107,.3)}.btn:hover span{transform:translateX(4px)}
+.btn--ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}.btn--ghost:hover{background:rgba(242,235,223,.06);box-shadow:none}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute);transition:color .3s,background .3s,border-color .3s}
+.chip:hover{color:var(--paper);border-color:rgba(242,235,223,.35)}.chip.is-on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.odo{display:inline-flex;font-variant-numeric:tabular-nums;line-height:1;vertical-align:baseline}
+.odo__col{display:inline-block;height:1em;overflow:hidden}
+.odo__reel{display:flex;flex-direction:column;transform:translateY(calc(var(--d,0) * -10%));transition:transform 1.3s var(--out)}
+.odo__reel span{height:1em;display:block}
+.br{position:absolute;width:16px;height:16px;border:0 solid var(--gold);pointer-events:none}
+.br--tl{left:-8px;top:-8px;border-left-width:1px;border-top-width:1px}.br--tr{right:-8px;top:-8px;border-right-width:1px;border-top-width:1px}
+.br--bl{left:-8px;bottom:-8px;border-left-width:1px;border-bottom-width:1px}.br--br{right:-8px;bottom:-8px;border-right-width:1px;border-bottom-width:1px}
+/* concept ribbon */
+.concept{position:relative;z-index:70;background:var(--paper);color:var(--on-paper);font-size:12.5px;text-align:center;padding:7px 16px}
+.concept a{text-decoration:underline;text-underline-offset:2px}
 
-/* demo ribbon */
-.demo{background:#0B2B2A;color:#fff;font:500 .875rem/1.4 "Instrument Sans",sans-serif;text-align:center;padding:9px 16px}
-.demo a{color:#E2CF9F}
+/* nav */
+.nav{position:fixed;top:44px;left:50%;transform:translateX(-50%);z-index:60;width:min(820px,calc(100% - 24px));transition:opacity .8s var(--out) .4s,transform .9s var(--out) .4s}
+.is-loading .nav{opacity:0;transform:translate(-50%,-16px);pointer-events:none}
+.nav.is-scrolled{top:14px}
+.nav__bar{position:relative;display:flex;align-items:center;gap:22px;height:56px;padding:0 7px 0 18px;border-radius:999px;background:rgba(12,36,35,.6);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transition:top .4s}
+.nav__bar::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,rgba(242,235,223,.55),rgba(242,235,223,.1) 22%,rgba(242,235,223,.1) 78%,rgba(242,235,223,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.nav__logo{display:flex;align-items:center;gap:10px;line-height:1.05}
+.nav__logo b{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:-.01em}.nav__logo small{display:block;font-size:11.5px;color:var(--mute)}
+.nav__links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--mute)}.nav__links a:hover{color:var(--paper)}
+.nav__cta{padding:11px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:14px;font-weight:600;transition:background .3s}.nav__cta:hover{background:var(--gold-hi)}
+@media(max-width:760px){.nav__links{display:none}.nav__cta{margin-left:auto}.nav{top:40px}}
 
-header{border-bottom:1px solid var(--line);background:#fff}
-.bar{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.logo svg{flex:none}
-.logo b{font:700 1.15rem/1 "Instrument Sans",sans-serif;letter-spacing:-.01em}
-.logo span{display:block;font:500 .75rem/1.3 "Instrument Sans",sans-serif;color:var(--ink-soft)}
-nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500;font-size:.95rem}
-nav a{color:var(--ink);text-decoration:none}
-nav a:hover{color:var(--teal-deep)}
-.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:6px;border:0;cursor:pointer}
-.btn:hover{background:var(--teal-deep)}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:#fff}
-.menu-btn{display:none}
+/* loader: the crown, small and far, is the preloader */
+.loader{position:fixed;inset:0;z-index:100;pointer-events:none;transition:opacity .6s var(--ease)}
+.loader.is-out{opacity:0}
+.loader__bottom{position:absolute;left:50%;bottom:max(8vh,48px);transform:translateX(-50%);display:grid;justify-items:center;gap:12px;width:min(260px,70vw)}
+.loader__pct{font-family:var(--serif);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.loader__line{font-size:13px;color:var(--mute)}
+.loader__bar{width:100%;height:2px;background:rgba(242,235,223,.14);position:relative;overflow:hidden}
+.loader__bar i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--l,0))}
 
 /* hero */
-.hero{padding:72px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
-.hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 24px}
-.hero p.lede{font-size:1.25rem;line-height:1.55;color:var(--ink-soft);max-width:34ch;margin:0 0 32px}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.hero{position:relative;height:250vh;background:radial-gradient(110% 90% at 72% 38%,#1B5652 0%,#0C2423 64%)}
+.hero__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--p:0;--flood:0}
+.crown{position:absolute;inset:0;cursor:grab;touch-action:pan-y}.crown:active{cursor:grabbing}
+.crown canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.crown--static{background:url(og.png) 75% 50%/cover no-repeat}
+.hero__shade{position:absolute;inset:0;pointer-events:none;opacity:calc(1 - var(--p) * 4);background:radial-gradient(60% 60% at 6% 90%,rgba(12,36,35,.92),transparent 75%)}
+.hero__copy{position:absolute;left:var(--pad);bottom:9vh;z-index:2;width:min(680px,calc(100% - 2 * var(--pad)));opacity:calc(1 - var(--p) * 5);transform:translateY(calc(var(--p) * -110px))}
+.hero__title{font-size:clamp(50px,7.4vw,128px)}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask>span{display:block;transform:translateY(108%)}
+.is-ready .mask>span{transform:none;transition:transform 1.3s var(--out)}
+.is-ready .mask:nth-child(2)>span{transition-delay:.1s}
+.hero__body{margin-top:24px;max-width:460px;color:var(--mute);font-size:17px;opacity:0;transform:translateY(14px)}
+.hero__ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;opacity:0;transform:translateY(14px)}
+.is-ready .hero__body,.is-ready .hero__ctas{opacity:1;transform:none;transition:opacity 1s .5s,transform 1.2s var(--out) .5s}
+.is-ready .hero__ctas{transition-delay:.62s}
+/* the shade guide: the scroll-free control in the hero */
+.shades{position:absolute;right:var(--pad);bottom:9vh;z-index:2;display:grid;gap:12px;justify-items:end;opacity:0;transition:opacity 1s .9s}
+.is-ready .shades{opacity:calc(1 - var(--p) * 6)}
+.shades__row{display:flex;gap:6px}
+.tab{width:36px;height:64px;border-radius:18px 18px 6px 6px;border:1px solid var(--line);background:var(--c);position:relative;transition:transform .45s var(--out),box-shadow .3s}
+.tab:hover{transform:translateY(-4px)}.tab.is-on{transform:translateY(-10px);box-shadow:0 0 0 2px var(--ink),0 0 0 3px var(--gold)}
+.tab span{position:absolute;left:0;right:0;bottom:-22px;font-size:11.5px;color:var(--mute);text-align:center}
+.tab.is-on span{color:var(--gold-hi)}
+.shades__note{max-width:300px;text-align:right;font-size:13.5px;color:var(--mute);margin-top:16px}
+.shades__note b{color:var(--paper);font-weight:600}
+.hero__flood{position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--porcelain);opacity:var(--flood)}
+@media(max-width:900px){.shades{left:var(--pad);right:var(--pad);top:118px;bottom:auto;justify-items:center}.shades__row{gap:8px}.shades__note{display:none}.tab{width:30px;height:52px}.hero__copy{bottom:5vh}}
 
-/* 3D crown viewer: the signature element */
-.hero{background:radial-gradient(120% 90% at 75% 40%,var(--forest-2) 0%,var(--forest) 60%);color:#EEF3F0}
-.hero h1{color:#F5F3EF}
-.hero p.lede{color:#BFD3CC}
-.hero .btn{background:var(--champagne);color:#132625}
-.hero .btn:hover{background:#D8BC82}
-.hero .btn.ghost{background:transparent;color:#F5F3EF;box-shadow:inset 0 0 0 1.5px #F5F3EF80}
-.hero .btn.ghost:hover{background:#F5F3EF;color:var(--forest)}
-.viewer{position:relative;height:440px;cursor:grab;touch-action:none}
-.viewer:active{cursor:grabbing}
-.viewer canvas{display:block;width:100%!important;height:100%!important}
-.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:500 .85rem/1 "Instrument Sans",sans-serif;color:#9DB8B0;pointer-events:none}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chip{display:flex;align-items:center;gap:6px;padding:6px 10px 6px 6px;border-radius:999px;border:1px solid #F5F3EF33;background:#F5F3EF0F;color:#EEF3F0;font:600 .85rem/1 "Instrument Sans",sans-serif;cursor:pointer}
-.chip i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
-.chip[aria-pressed="true"]{border-color:var(--champagne);background:#C6A66726}
-.shade-read{font:500 .95rem/1.5 "Instrument Sans",sans-serif;color:#BFD3CC;margin:14px 0 0;min-height:3em}
-.shade-read b{color:#F5F3EF}
-.trust{border-top:1px solid #F5F3EF26;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr)}
-.trust div{padding:22px 24px 26px;border-left:1px solid #F5F3EF26;font:500 .95rem/1.4 "Instrument Sans",sans-serif;color:#9DB8B0}
-.trust div:first-child{border-left:0;padding-left:0}
-.trust b{display:block;font-size:1.5rem;color:var(--champagne);font-weight:700;letter-spacing:-.02em;margin-bottom:2px}
+/* statement on porcelain */
+.why{background:var(--porcelain);color:var(--on-paper)}
+.why__statement{padding:15vh var(--pad) 18vh}
+.why__kicker{font-size:14px;font-weight:600;color:var(--mute-p);margin-bottom:28px}
+.why__text{max-width:1240px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,82px);line-height:1.04;letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+.why__text .w{color:color-mix(in srgb,var(--on-paper) calc(var(--o,0) * 100%),var(--ghost-p));transition:color .2s}
+.why__text .w--count{font-style:italic;color:color-mix(in srgb,var(--teal) calc(var(--o,0) * 100%),var(--ghost-p))}
+.why__chip{display:inline-block;width:1.5em;height:.84em;border-radius:.42em;vertical-align:-.06em;overflow:hidden;background:radial-gradient(circle at 40% 40%,#fff,#E9DFCC 60%,#CDBF9F);transform:scale(calc(.4 + var(--o,0) * .6)) rotate(calc((1 - var(--o,0)) * -12deg));transition:transform .4s var(--out);box-shadow:0 8px 20px -8px rgba(14,37,36,.4)}
 
-section{padding:96px 0}
-h2{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;font-weight:700}
-.intro{max-width:58ch;color:var(--ink-soft);margin:0 0 48px}
+/* restorations tabs (on porcelain, then into teal) */
+.rest{background:var(--porcelain);color:var(--on-paper);padding:4vh 0 16vh}
+.rest .chip{border-color:var(--line-p);color:var(--mute-p)}.rest .chip:hover{color:var(--on-paper)}.rest .chip.is-on{background:var(--on-paper);color:var(--porcelain);border-color:var(--on-paper)}
+.rest .h2 em{color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:48px 0 56px}
+.rest__panel{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+.fan{position:relative;aspect-ratio:1;max-width:480px;width:100%;justify-self:center}
+.fan svg{width:100%;height:100%;display:block;overflow:visible}
+.fan__tab{transition:transform 1s var(--out),opacity .6s;transform-origin:240px 440px}
+.rest__name{font-size:clamp(38px,4.4vw,72px)}
+.rest__text{margin-top:20px;max-width:480px;color:var(--mute-p);font-size:17px}
+.rest__tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.rest__tags span{font-size:13px;padding:6px 12px;border:1px solid var(--line-p);border-radius:999px}
+.rest__stats{display:grid;grid-template-columns:1fr 1fr;margin-top:30px;border-top:1px solid var(--line-p)}
+.rest__stats div{padding:16px 0;border-bottom:1px solid var(--line-p)}.rest__stats div:nth-child(odd){border-right:1px solid var(--line-p)}.rest__stats div:nth-child(even){padding-left:20px}
+.rest__stats dt{font-size:12.5px;color:var(--mute-p)}.rest__stats dd{margin-top:8px;font-family:var(--serif);font-size:40px}
+.rest__info{transition:opacity .35s}.rest__info.is-swap{opacity:.15}
+@media(max-width:900px){.rest__panel{grid-template-columns:1fr;gap:36px}.fan{max-width:320px}}
 
-/* work list */
-.work{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:2px solid var(--forest)}
-.item{padding:32px 32px 36px 0;border-bottom:1px solid var(--line)}
-.item:nth-child(even){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
-.item h3{font-size:1.4rem;letter-spacing:-.02em;margin:0 0 8px}
-.item p{margin:0 0 14px;color:var(--ink-soft);max-width:44ch}
-.item ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;font:500 .85rem/1 "Instrument Sans",sans-serif}
-.item li{background:var(--sage);border-color:transparent!important;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
-
-/* process: a real sequence, so numbered */
-.process{background:var(--forest);color:#E8EFEC}
-.process h2{color:#fff}
-.process .intro{color:#AFC6BF}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s}
-.steps li{counter-increment:s;padding:28px 22px 0 0;border-top:1px solid #2D625E;position:relative}
-.steps li::before{content:counter(s);display:block;font:700 2.6rem/1 "Instrument Sans",sans-serif;color:var(--champagne);margin-bottom:18px}
-.steps h3{color:#fff;font-size:1.1rem;margin:0 0 8px}
-.steps p{margin:0;font-size:.98rem;color:#AFC6BF}
-.steps .day{display:block;margin-top:14px;font:600 .85rem/1 "Instrument Sans",sans-serif;color:#E2CF9F}
+/* process: the case moves through the lab, day by day */
+.proc{position:relative;background:var(--ink);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 120px}
+.proc::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,var(--porcelain) 0,rgba(244,238,228,0) 30vh),radial-gradient(60% 50% at 30% 40%,transparent,var(--ink) 85%)}
+.proc__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.proc__sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:110px 0 40px}
+.daybox{position:relative;width:min(100%,460px);aspect-ratio:1;background:var(--deep);border-radius:6px;display:grid;place-items:center;overflow:hidden}
+.day{font-family:var(--serif);font-size:clamp(120px,15vw,230px);line-height:1;letter-spacing:-.04em;display:flex;align-items:baseline;gap:.08em}
+.day small{font-size:.18em;font-family:var(--sans);letter-spacing:0;color:var(--mute)}
+.track{position:absolute;left:10%;right:10%;bottom:12%;height:2px;background:rgba(242,235,223,.14)}
+.track i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--t,0));transition:transform .8s var(--out)}
+.track b{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--deep);border:1px solid var(--gold);transition:background .5s}
+.track b.on{background:var(--gold)}
+.daybox__cap{position:absolute;left:18px;top:14px;font-size:13px;color:var(--mute)}
+.proc__list{padding:40vh 0 60vh;display:grid;gap:18px}
+.step{position:relative;padding:34px 32px 36px;opacity:.4;transition:opacity .5s,background .5s}
+.step.is-on{opacity:1;background:rgba(242,235,223,.035)}
+.step .br{opacity:0;transform:scale(.6);transition:opacity .4s,transform .6s var(--out);left:0;top:0}
+.step .br--tr{left:auto;right:0}.step .br--bl{top:auto;bottom:0}.step .br--br{left:auto;top:auto;right:0;bottom:0}
+.step.is-on .br{opacity:1;transform:none}
+.step__n{font-size:14px;font-weight:600;color:var(--gold-hi)}
+.step h3{margin-top:14px;font-family:var(--serif);font-weight:420;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;line-height:1.05}
+.step p{margin-top:12px;max-width:460px;color:var(--mute);font-size:17px}
+@media(max-width:900px){.proc__grid{grid-template-columns:1fr;gap:0}.proc__sticky{position:relative;height:auto;padding:14vh 0 0}.daybox{display:none}.proc__list{padding:6vh 0 14vh}.step{opacity:1}}
 
 /* turnaround table */
-table{width:100%;border-collapse:collapse;font-size:1rem}
-th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:600;color:var(--ink-soft);font-size:.9rem;border-bottom:2px solid var(--forest)}
-td:first-child,th:first-child{padding-left:0}
-td.num{font-variant-numeric:tabular-nums;font-weight:600}
-.tbl-note{font:500 .9rem/1.5 "Instrument Sans",sans-serif;color:var(--ink-soft);margin-top:18px}
+.turn{background:var(--ink);padding:14vh 0}
+.turn__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.turn__head p{max-width:380px;color:var(--mute)}
+.mode{display:inline-flex;gap:6px;margin-bottom:24px}
+.tlist{border-bottom:1px solid var(--line)}
+.trow{display:grid;grid-template-columns:1.4fr .8fr 1.4fr;align-items:center;gap:24px;padding:clamp(22px,2.6vw,36px) var(--pad);border-top:1px solid var(--line);transition:background .35s,padding .5s var(--out)}
+.trow--head{font-size:13px;color:var(--mute);padding-block:14px}
+.trow:not(.trow--head):hover{background:rgba(242,235,223,.045);padding-left:calc(var(--pad) + 18px)}
+.trow__name{font-family:var(--serif);font-size:clamp(22px,2.4vw,38px);letter-spacing:-.02em;line-height:1.05;transition:color .3s}
+.trow:hover .trow__name{color:var(--gold-hi)}
+.trow__days{font-family:var(--serif);font-size:clamp(30px,3vw,48px);line-height:1}.trow__days small{font-family:var(--sans);font-size:14px;color:var(--mute);margin-left:6px}
+.trow__days.na{font-family:var(--sans);font-size:15px;color:var(--mute)}
+.trow__mat{color:var(--mute);font-size:15.5px}
+.turn__note{margin-top:22px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.trow{grid-template-columns:1fr auto}.trow__mat,.trow--head{display:none}}
 
-/* send a case */
-.case{background:#fff;border-top:1px solid var(--line)}
-.case-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px}
-.case aside p{color:var(--ink-soft)}
-.case aside .contact{font:500 1rem/1.8 "Instrument Sans",sans-serif;color:var(--ink);margin-top:28px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
-.full{grid-column:1/-1}
-label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
-input,select,textarea{width:100%;font-size:1rem;padding:12px 14px;border:1.5px solid var(--line);border-radius:6px;background:var(--zirconia);color:var(--ink)}
-input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px #0E7C8633}
-textarea{min-height:110px;resize:vertical}
-.form-msg{grid-column:1/-1;font:500 .95rem/1.5 "Instrument Sans",sans-serif;color:var(--teal-deep);margin:0;min-height:1.5em}
+/* closing */
+.close{position:relative;height:200vh;background:var(--ink)}
+.close__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;--end:0;background:radial-gradient(70% 60% at 50% 45%,#1B5652,#0C2423 72%)}
+.close__ring{position:absolute;left:50%;top:46%;width:min(70vmin,620px);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);transform:translate(-50%,-50%) scale(calc(.4 + var(--end) * .8));opacity:calc(.25 + var(--end) * .6)}
+.close__ring::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1px solid rgba(201,166,107,.3)}
+.close__inner{position:relative;text-align:center;display:grid;justify-items:center;gap:28px;padding:0 var(--pad);opacity:calc(.15 + var(--end));transform:translateY(calc((1 - var(--end)) * 40px))}
+.close__title{font-size:clamp(48px,7vw,124px);max-width:12ch}
+.close__inner p{max-width:520px;color:var(--mute)}
 
-footer{background:#0B2B2A;color:#AFC6BF;font:400 .9rem/1.6 "Instrument Sans",sans-serif;padding:40px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:#E2CF9F}
+/* case form */
+.case{background:var(--porcelain);color:var(--on-paper);padding:14vh 0}
+.case__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.case .h2 em{color:var(--teal)}
+.case__lead{margin-top:22px;max-width:460px;font-size:18px;color:var(--mute-p)}
+.contact{margin-top:28px;display:grid;gap:6px;font-size:17px}
+.contact a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+.case form{background:var(--ink);color:var(--paper);border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+.case label{font-weight:600;font-size:14.5px;display:grid;gap:7px}
+.case input,.case select,.case textarea{font:16px var(--sans);padding:13px 14px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:var(--paper);width:100%}
+.case input:focus,.case select:focus,.case textarea:focus{outline:none;border-color:var(--gold)}
+.case textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.status{color:var(--gold-hi);font-size:15px;min-height:1.4em}
+@media(max-width:900px){.case__grid{grid-template-columns:1fr}}@media(max-width:480px){.row2{grid-template-columns:1fr}}
 
-@media (max-width:900px){
-  .viewer{height:320px}
-  nav ul{display:none}
-  .hero-grid,.case-grid{grid-template-columns:1fr;gap:32px}
-    .trust{grid-template-columns:1fr 1fr}
-  .trust div:nth-child(3){border-left:0;padding-left:0}
-  .trust div{border-top:1px solid var(--line)}
-  .work{grid-template-columns:1fr}
-  .item,.item:nth-child(even){padding:28px 0;border-left:0}
-  .steps{grid-template-columns:1fr;gap:28px}
-  form{grid-template-columns:1fr}
-  section{padding:72px 0}
-}
+/* footer */
+.foot{background:var(--ink);border-top:1px solid var(--line);padding:56px 0 90px}
+.foot__grid{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:40px;align-items:start}
+.foot__brand{font-family:var(--serif);font-size:30px;line-height:1.05}.foot__brand small{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:6px}
+.foot__live{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.clock{display:grid;gap:4px;font-size:15px;font-variant-numeric:tabular-nums}.clock small{font-size:12.5px;color:var(--mute)}
+.foot__links{display:grid;gap:6px;justify-items:end;font-size:14px;color:var(--mute)}.foot__links a:hover{color:var(--paper)}
+.foot__copy{grid-column:1/-1;font-size:12.5px;color:var(--mute)}.foot__copy a{color:var(--gold-hi)}
+@media(max-width:900px){.foot__grid{grid-template-columns:1fr}.foot__links{justify-items:start}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body>
-<div class="demo">Concept website built by <a href="https://www.linkedin.com/company/pixelwise-web-solns">PixelWise Web Solutions</a>. Hale &amp; Crown is a fictional lab.</div>
+<body class="is-loading">
+<div class="concept">Concept website built by <a href="https://skarak1812.github.io/pixelwise/">PixelWise Web Solutions</a>. Hale &amp; Crown is a fictional lab.</div>
 
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="#" aria-label="Hale and Crown Dental Laboratory, home">
-      <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M19 3c-6 0-12 2.5-12 10 0 5 2 8 3 13 1 5 2 9 4.5 9 2.3 0 2.5-6 4.5-6s2.2 6 4.5 6c2.5 0 3.5-4 4.5-9 1-5 3-8 3-13 0-7.5-6-10-12-10z" fill="none" stroke="#0F3B3A" stroke-width="2.2"/><path d="M12 12c2.5-2 11.5-2 14 0" stroke="#C6A667" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-      <div><b>Hale &amp; Crown</b><span>Dental Laboratory, Leeds</span></div>
-    </a>
-    <nav aria-label="Main"><ul><li><a href="#work">Restorations</a></li><li><a href="#process">How it works</a></li><li><a href="#turnaround">Turnaround</a></li></ul></nav>
-    <a class="btn" href="#case">Send a case</a>
-  </div>
-</header>
+<div class="loader" id="loader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading">
+  <div class="loader__bottom"><span class="loader__pct" id="ldPct">00</span><span class="loader__bar"><i id="ldBar"></i></span><span class="loader__line" id="ldLine">Matching shade A1</span></div>
+</div>
+
+<header class="nav" id="nav"><div class="nav__bar">
+  <a href="#top" class="nav__logo" data-go="#top"><svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 6c0-4 4-5 9-3 5-2 9-1 9 3 0 5-1 8-3 12-1 4-1 7-3 7s-2-6-3-6-1 6-3 6-2-3-3-7C3 14 2 11 2 6z" fill="none" stroke="#F2EBDF" stroke-width="1.6"/><path d="M6 6c2-1 4-1 5 0" stroke="#C9A66B" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span><b>Hale &amp; Crown</b><small>Dental Laboratory, Leeds</small></span></a>
+  <nav class="nav__links" aria-label="Main"><a href="#restorations" data-go="#restorations">Restorations</a><a href="#process" data-go="#process">How it works</a><a href="#turnaround" data-go="#turnaround">Turnaround</a></nav>
+  <a href="#send" class="nav__cta" data-go="#send">Send a case</a>
+</div></header>
 
 <main>
-<section class="hero" aria-labelledby="h1">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1 id="h1">Crowns that match on the first fit.</h1>
-        <p class="lede">A UK dental laboratory making crowns, bridges, implant work and dentures for practices across England, with free courier collection.</p>
-        <div class="ctas"><a class="btn" href="#case">Send your first case</a><a class="btn ghost" href="#turnaround">See turnaround times</a></div>
-      </div>
-      <div>
-        <div class="viewer" id="viewer" role="img" aria-label="3D model of a zirconia molar crown. Drag to rotate it 360 degrees."><p class="hint">Drag to rotate 360°</p></div>
-        <div class="chips" role="group" aria-label="Preview the crown in a VITA shade">
-          <button class="chip" aria-pressed="true" data-s="A1" data-c="#F1E7D6"><i style="background:#F1E7D6"></i>A1</button>
-          <button class="chip" aria-pressed="false" data-s="A2" data-c="#EADBC1"><i style="background:#EADBC1"></i>A2</button>
-          <button class="chip" aria-pressed="false" data-s="A3" data-c="#E2CCA9"><i style="background:#E2CCA9"></i>A3</button>
-          <button class="chip" aria-pressed="false" data-s="B1" data-c="#F4EDE0"><i style="background:#F4EDE0"></i>B1</button>
-          <button class="chip" aria-pressed="false" data-s="B2" data-c="#ECE0C5"><i style="background:#ECE0C5"></i>B2</button>
-          <button class="chip" aria-pressed="false" data-s="C1" data-c="#E3DCCB"><i style="background:#E3DCCB"></i>C1</button>
-          <button class="chip" aria-pressed="false" data-s="D2" data-c="#E0D4C2"><i style="background:#E0D4C2"></i>D2</button>
-        </div>
-        <p class="shade-read" aria-live="polite"><b>A1</b> is our most-requested shade. Send a photo with the shade tab in frame and we match it under daylight-balanced light.</p>
-      </div>
+<section class="hero" id="top">
+  <div class="hero__pin" id="heroPin">
+    <div class="crown" id="crownStage" role="img" aria-label="A porcelain molar crown on a gold ring. Drag to turn it 360 degrees."></div>
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="hero__copy">
+      <h1 class="serif hero__title" aria-label="Crowns that match on the first fit."><span class="mask" aria-hidden="true"><span>Crowns that match</span></span><span class="mask" aria-hidden="true"><span>on the <em>first fit.</em></span></span></h1>
+      <p class="hero__body">A UK dental laboratory making crowns, bridges, implant work and dentures for practices across England, with free courier collection.</p>
+      <div class="hero__ctas"><a class="btn" href="#send" data-go="#send">Send your first case <span>→</span></a><a class="btn btn--ghost" href="#turnaround" data-go="#turnaround">See turnaround times</a></div>
     </div>
-    <div class="trust sans">
-      <div><b>5 days</b>Standard crown turnaround</div>
-      <div><b>Free</b>Courier collection in England</div>
-      <div><b>Digital</b>3Shape, iTero and Medit scans accepted</div>
-      <div><b>MHRA</b>Registered custom-made device manufacturer</div>
+    <div class="shades" role="radiogroup" aria-label="Preview a shade on the crown">
+      <div class="shades__row" id="shadeRow"></div>
+      <p class="shades__note" id="shadeNote" aria-live="polite"></p>
     </div>
+    <div class="hero__flood" aria-hidden="true"></div>
   </div>
 </section>
 
-<section id="work" aria-labelledby="work-h">
+<section class="why" id="why">
+  <div class="why__statement wrap">
+    <p class="why__kicker">Why practices switch to us</p>
+    <p class="why__text" id="stmt"></p>
+  </div>
+</section>
+
+<section class="rest" id="restorations">
   <div class="wrap">
-    <h2 id="work-h">What we make</h2>
-    <p class="intro">Every case is made by a named technician, who you can call directly while the work is on the bench.</p>
-    <div class="work">
-      <div class="item"><h3>Crowns and bridges</h3><p>Monolithic and layered zirconia, IPS e.max and PFM, from single units to full-arch bridges.</p><ul><li>Zirconia</li><li>e.max</li><li>PFM</li></ul></div>
-      <div class="item"><h3>Implant restorations</h3><p>Screw-retained and cemented crowns on custom or stock abutments, for all major implant systems.</p><ul><li>Custom abutments</li><li>Screw-retained</li><li>All-on-4</li></ul></div>
-      <div class="item"><h3>Dentures</h3><p>Full and partial acrylic dentures, chrome cobalt frameworks and flexible partials, with try-in stages.</p><ul><li>Full and partial</li><li>Chrome cobalt</li><li>Flexible</li></ul></div>
-      <div class="item"><h3>Digital design only</h3><p>Send an intraoral scan and receive a ready-to-mill STL file, designed by our CAD team.</p><ul><li>STL files</li><li>Same-day design</li><li>Any scanner</li></ul></div>
+    <h2 class="serif h2">What we <em>make</em></h2>
+    <div class="chips" role="tablist" aria-label="Restorations" id="restChips"></div>
+    <div class="rest__panel">
+      <div class="fan" aria-hidden="true"><svg viewBox="0 0 480 480" id="fan"></svg></div>
+      <div class="rest__info" id="restInfo" role="tabpanel" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-<section id="process" class="process" aria-labelledby="process-h">
-  <div class="wrap">
-    <h2 id="process-h">How a case moves through the lab</h2>
-    <p class="intro">From the moment we collect your impression or receive a scan, you can track each stage.</p>
-    <ol class="steps">
-      <li><h3>Collect or upload</h3><p>Book a courier, or upload an intraoral scan from your portal.</p><span class="day">Day 0</span></li>
-      <li><h3>Design</h3><p>A technician designs the restoration and checks the margins with you if anything is unclear.</p><span class="day">Day 1</span></li>
-      <li><h3>Mill and finish</h3><p>We mill, sinter, stain and glaze in-house. Nothing is outsourced.</p><span class="day">Days 2 to 3</span></li>
-      <li><h3>Quality check</h3><p>Fit, contacts and shade are checked on the model by a second technician.</p><span class="day">Day 4</span></li>
-      <li><h3>Deliver</h3><p>Disinfected, sealed and couriered back with a lab statement.</p><span class="day">Day 5</span></li>
-    </ol>
+<section class="proc" id="process">
+  <div class="wrap proc__grid">
+    <div><div class="proc__sticky">
+      <h2 class="serif h2" style="font-size:clamp(40px,4.8vw,84px)">How a case moves <em>through the lab</em></h2>
+      <div class="daybox" aria-hidden="true"><span class="daybox__cap">Working day</span><span class="day"><span class="odo" id="dayOdo"></span></span><span class="track" id="track"><i></i></span></div>
+    </div></div>
+    <ol class="proc__list" id="steps"></ol>
   </div>
 </section>
 
-<section id="turnaround" aria-labelledby="turn-h">
+<section class="turn" id="turnaround">
   <div class="wrap">
-    <h2 id="turn-h">Turnaround times</h2>
-    <p class="intro">Working days from the day we receive your case. Rush service is available for crowns.</p>
-    <table>
-      <thead><tr><th scope="col">Restoration</th><th scope="col">Standard</th><th scope="col">Rush</th><th scope="col">Material options</th></tr></thead>
-      <tbody>
-        <tr><td>Single crown</td><td class="num">5 days</td><td class="num">2 days</td><td>Zirconia, e.max, PFM</td></tr>
-        <tr><td>Bridge (3 to 6 units)</td><td class="num">7 days</td><td class="num">4 days</td><td>Zirconia, PFM</td></tr>
-        <tr><td>Implant crown</td><td class="num">8 days</td><td class="num">5 days</td><td>Zirconia on Ti-base</td></tr>
-        <tr><td>Full denture</td><td class="num">10 days</td><td class="num">Not available</td><td>Acrylic</td></tr>
-        <tr><td>Digital design only</td><td class="num">1 day</td><td class="num">Same day</td><td>STL file</td></tr>
-      </tbody>
-    </table>
-    <p class="tbl-note">Times shown are for this concept site and are illustrative.</p>
+    <div class="turn__head"><h2 class="serif h2">Turnaround <em>times</em></h2><p>Working days from the day we receive your case. Rush service is available for crowns.</p></div>
+    <div class="mode" role="radiogroup" aria-label="Service"><button class="chip is-on" role="radio" aria-checked="true" data-m="std">Standard</button><button class="chip" role="radio" aria-checked="false" data-m="rush">Rush</button></div>
+  </div>
+  <ul class="tlist" id="tlist"></ul>
+  <div class="wrap"><p class="turn__note">Times shown are for this concept site and are illustrative.</p></div>
+</section>
+
+<section class="close" id="close">
+  <div class="close__stage" id="closeStage">
+    <div class="close__ring" aria-hidden="true"></div>
+    <div class="close__inner">
+      <h2 class="serif close__title">Your first crown, <em>at a trial price.</em></h2>
+      <p>Tell us what you need and we'll arrange collection, or reply with a link to upload your scan.</p>
+      <a class="btn" href="#send" data-go="#send">Send your first case <span>→</span></a>
+    </div>
   </div>
 </section>
 
-<section id="case" class="case" aria-labelledby="case-h">
-  <div class="wrap case-grid">
-    <aside>
-      <h2 id="case-h">Send your first case</h2>
-      <p>Tell us what you need and we'll arrange collection, or reply with a link to upload your scan. Your first crown is made at a trial price.</p>
-      <p class="contact">0113 000 0000<br>cases@haleandcrown.example</p>
-    </aside>
-    <form id="caseform" novalidate>
-      <div><label for="practice">Practice name</label><input id="practice" name="practice" autocomplete="organization" required></div>
-      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div><label for="type">Restoration</label><select id="type" name="type"><option>Single crown</option><option>Bridge</option><option>Implant crown</option><option>Denture</option><option>Digital design only</option></select></div>
-      <div class="full"><label for="notes">Notes for the technician</label><textarea id="notes" name="notes" placeholder="Shade, material, and anything we should know"></textarea></div>
-      <div class="full"><button class="btn" type="submit">Request collection</button></div>
-      <p class="form-msg" id="formmsg" role="status"></p>
+<section class="case" id="send">
+  <div class="wrap case__grid">
+    <div>
+      <h2 class="serif h2">Send your <em>first case</em></h2>
+      <p class="case__lead">Book a collection or ask for a scan upload link. A technician replies the same working day.</p>
+      <div class="contact"><a href="tel:+441130000000">0113 000 0000</a><a href="mailto:cases@haleandcrown.example">cases@haleandcrown.example</a></div>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2"><label>Practice name<input id="pn" required autocomplete="organization"></label><label>Your name<input id="yn" required autocomplete="name"></label></div>
+      <label>Email<input id="em" type="email" required autocomplete="email"></label>
+      <label>Restoration<select id="rs"><option>Single crown</option><option>Bridge</option><option>Implant crown</option><option>Denture</option><option>Digital design only</option></select></label>
+      <label>Notes for the technician<textarea id="nt" placeholder="Shade, margins, anything unusual."></textarea></label>
+      <button class="btn" type="submit" style="justify-self:start">Request collection <span>→</span></button>
+      <p class="status" id="st" role="status"></p>
     </form>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>Hale &amp; Crown Dental Laboratory is a fictional business created as a design concept.</div>
-    <div>Designed and built by <a href="https://www.linkedin.com/company/pixelwise-web-solns">PixelWise Web Solutions</a></div>
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">Hale &amp; Crown<small>Dental Laboratory, Leeds</small></div>
+    <div class="foot__live">
+      <span class="clock"><small>Leeds, UK time</small><span id="clk">--:--:--</span></span>
+      <span class="clock"><small>Next courier cut-off</small><span id="cut">—</span></span>
+    </div>
+    <div class="foot__links"><a href="#restorations" data-go="#restorations">Restorations</a><a href="#turnaround" data-go="#turnaround">Turnaround</a><a href="#send" data-go="#send">Send a case</a></div>
+    <p class="foot__copy">Hale &amp; Crown Dental Laboratory is a fictional business created as a design concept. Designed and built by <a href="https://skarak1812.github.io/pixelwise/">PixelWise Web Solutions</a>.</p>
   </div>
 </footer>
 
+<script src="lenis.min.js"></script>
 <script>
-const notes={"A1":"is our most-requested shade.","A2":"suits most natural dentition in adults.","A3":"is a common match for older patients.","A3.5":"is a warmer, deeper tone.","B1":"is the brightest shade on the guide.","B2":"is a light shade with a yellow cast.","C1":"has a grey undertone.","D2":"is a reddish-grey tone."};
-const read=document.querySelector('.shade-read');
-document.querySelectorAll('.chip').forEach(t=>t.addEventListener('click',()=>{
-  document.querySelectorAll('.chip').forEach(o=>o.setAttribute('aria-pressed','false'));
-  t.setAttribute('aria-pressed','true');
-  const s=t.dataset.s;
-  read.innerHTML='<b>'+s+'</b> '+notes[s]+' Send a photo with the shade tab in frame and we match it under daylight-balanced light.';
-  window.dispatchEvent(new CustomEvent('shade',{detail:t.dataset.c}));
-}));
-document.getElementById('caseform').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f=e.target,msg=document.getElementById('formmsg');
-  if(!f.practice.value||!f.name.value||!f.email.value.includes('@')){msg.style.color='#B42318';msg.textContent='Add your practice name, your name and a valid email to request collection.';return;}
-  msg.style.color='';msg.textContent='Collection requested. This is a demo site, so no request was sent.';f.reset();
-});
+const C={
+  shades:[['A1','#F1E7D6','is our most-requested shade.'],['A2','#EADCC3','suits most natural dentition.'],['A3','#E1CDA9','a warmer, deeper match.'],['B1','#F4EDE0','the brightest natural shade.'],['B2','#ECE0C6','a light, yellow-leaning shade.'],['C1','#E2DACB','a cooler, greyer shade.'],['D2','#E3D6C2','a reddish-grey shade.']],
+  statement:['Practices across England send us their crowns.',{chip:1},'Standard work is back in',{count:'05',unit:'days,'},'rush in',{count:'02',unit:'days,'},'and every case has a named technician you can call.'],
+  rest:[{name:'Crowns and bridges',text:'Monolithic and layered zirconia, IPS e.max and PFM, from single units to full-arch bridges.',tags:['Zirconia','e.max','PFM'],stats:[['Standard, working days','05'],['Rush, working days','02']],fan:0},
+        {name:'Implant restorations',text:'Screw-retained and cemented crowns on custom or stock abutments, for all major implant systems.',tags:['Custom abutments','Screw-retained','All-on-4'],stats:[['Standard, working days','08'],['Rush, working days','05']],fan:2},
+        {name:'Dentures',text:'Full and partial acrylic dentures, chrome cobalt frameworks and flexible partials, with try-in stages.',tags:['Full and partial','Chrome cobalt','Flexible'],stats:[['Standard, working days','10'],['Try-in stages','02']],fan:4},
+        {name:'Digital design only',text:'Send an intraoral scan and receive a ready-to-mill STL file, designed by our CAD team.',tags:['STL files','Same-day design','Any scanner'],stats:[['Standard, working days','01'],['Scanners accepted','03']],fan:6}],
+  steps:[['Day 0','Collect or upload','Book a courier, or upload an intraoral scan from your portal.',0],['Day 1','Design','A technician designs the restoration and checks the margins with you if anything is unclear.',1],['Days 2 to 3','Mill and finish','We mill, sinter, stain and glaze in-house. Nothing is outsourced.',3],['Day 4','Quality check','Fit, contacts and shade are checked on the model by a second technician.',4],['Day 5','Deliver','Disinfected, sealed and couriered back with a lab statement.',5]],
+  turn:[['Single crown',5,2,'Zirconia, e.max, PFM'],['Bridge (3 to 6 units)',7,4,'Zirconia, PFM'],['Implant crown',8,5,'Zirconia on Ti-base'],['Full denture',10,null,'Acrylic'],['Digital design only',1,0,'STL file']]
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const subs=new Set(),onFrame=f=>(subs.add(f),()=>subs.delete(f));
+(function loop(t){subs.forEach(f=>f(t));requestAnimationFrame(loop)})(performance.now());
+history.scrollRestoration='manual';scrollTo(0,0);
+let lenis=null;if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.09});onFrame(t=>lenis.raf(t));lenis.stop()}
+const go=h=>{const el=$(h);if(!el)return;lenis?lenis.scrollTo(el,{duration:1.4}):el.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+$$('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go)}));
+const pinP=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+const viewP=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height))};
+const odo=v=>String(v).split('').map((c,i)=>/\d/.test(c)?`<span class="odo__col" aria-hidden="true"><span class="odo__reel" data-d="${c}" style="transition-delay:${i*70}ms">${'0123456789'.split('').map(n=>`<span>${n}</span>`).join('')}</span></span>`:`<span aria-hidden="true">${c}</span>`).join('');
+const roll=(root,on)=>root.querySelectorAll('.odo__reel').forEach(r=>r.style.setProperty('--d',on?r.dataset.d:0));
+window.HC={onFrame,reduce};
+onFrame(()=>$('#nav').classList.toggle('is-scrolled',scrollY>30));
+
+/* loader */
+window.HCintro={far:1};
+{
+  let shown=0,ready=false,t0=performance.now(),fin=false;const dur=reduce?400:1900;
+  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',()=>r(),{once:true}));
+  Promise.race([Promise.all([document.fonts?document.fonts.ready:null,loaded,new Promise(r=>window.HCready=r)]),new Promise(r=>setTimeout(r,8000))]).then(()=>ready=true);
+  const steps=['Matching shade A1','Checking margins','Glazing','Quality check'];
+  const tick=()=>{const tp=clamp((performance.now()-t0)/dur),e=1-Math.pow(1-tp,2),target=ready?e:Math.min(e,.9);shown+=(target-shown)*.2;if(target>=1&&1-shown<.004)shown=1;
+    const n=Math.round(shown*100);$('#ldPct').textContent=String(n).padStart(2,'0');$('#ldBar').style.setProperty('--l',shown);$('#loader').setAttribute('aria-valuenow',n);$('#ldLine').textContent=steps[Math.min(3,Math.floor(shown*4))];
+    if(shown>=1&&!fin){fin=true;setTimeout(()=>{$('#loader').classList.add('is-out');const s0=performance.now(),D=reduce?1:1500;
+      onFrame(now=>{const x=clamp((now-s0)/D);window.HCintro.far=1-(x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2)});
+      setTimeout(()=>{document.body.classList.remove('is-loading');$('#top').classList.add('is-ready');lenis&&lenis.start()},reduce?0:800);setTimeout(()=>$('#loader').remove(),1000)},reduce?0:300);return}
+    requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+
+/* hero scroll + shade guide */
+onFrame(()=>{const p=pinP($('#top'));window.HChero=p;$('#heroPin').style.setProperty('--p',p.toFixed(4));$('#heroPin').style.setProperty('--flood',clamp((p-.84)/.12).toFixed(4))});
+window.HCshade=C.shades[0][1];
+{
+  const row=$('#shadeRow'),note=$('#shadeNote');
+  row.innerHTML=C.shades.map(([n,c],i)=>`<button class="tab${i?'':' is-on'}" role="radio" aria-checked="${!i}" aria-label="Shade ${n}" style="--c:${c}" data-i="${i}" tabindex="${i?-1:0}"><span>${n}</span></button>`).join('');
+  const tabs=[...row.children];
+  const pick=i=>{tabs.forEach((t,k)=>{t.classList.toggle('is-on',k===i);t.setAttribute('aria-checked',String(k===i));t.tabIndex=k===i?0:-1});window.HCshade=C.shades[i][1];note.innerHTML=`<b>${C.shades[i][0]}</b> ${C.shades[i][2]} Send a photo with the shade tab in frame and we match it under daylight-balanced light.`};
+  pick(0);
+  row.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)});
+  row.addEventListener('keydown',e=>{const i=tabs.findIndex(t=>t.classList.contains('is-on'));let j=i;if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;else return;e.preventDefault();pick(j);tabs[j].focus()});
+}
+
+/* statement */
+{
+  const el=$('#stmt');let h='';
+  C.statement.forEach(t=>{if(typeof t==='string')t.split(' ').forEach(w=>h+=`<span class="w" data-t>${w} </span>`);else if(t.chip)h+=`<span class="w" data-t><span class="why__chip" aria-hidden="true"></span> </span>`;else h+=`<span class="w w--count" data-t><span class="odo" aria-label="${t.count}">${odo(t.count)}</span> ${t.unit} </span>`});
+  el.innerHTML=h;const ws=[...el.querySelectorAll('[data-t]')];
+  onFrame(()=>{const p=viewP(el),lit=clamp((p-.12)/.42)*ws.length;ws.forEach((w,k)=>{w.style.setProperty('--o',clamp(lit-k).toFixed(3));if(w.classList.contains('w--count'))roll(w,lit>k)})});
+}
+
+/* restorations: tabs + shade-tab fan */
+{
+  const fan=$('#fan'),N=7;
+  fan.innerHTML=C.shades.map(([n,c],i)=>`<g class="fan__tab" data-k="${i}"><path d="M218 440 L210 120 Q210 70 240 70 Q270 70 270 120 L262 440 Z" fill="${c}" stroke="#0E2524" stroke-opacity=".18"/><rect x="214" y="380" width="52" height="60" rx="4" fill="#0E2524" opacity=".85"/><text x="240" y="418" text-anchor="middle" font-family="Instrument Sans" font-size="15" font-weight="600" fill="#F2EBDF">${n}</text></g>`).join('')+'<circle cx="240" cy="440" r="10" fill="#C9A66B"/>';
+  const fanTabs=[...fan.querySelectorAll('.fan__tab')];
+  const spread=(focus)=>fanTabs.forEach((g,k)=>{const a=(k-3)*16+(k===focus?0:0);const lift=k===focus?-34:0;g.style.transform=`rotate(${a}deg) translateY(${lift}px)`;g.style.opacity=k===focus?1:.82});
+  const chips=$('#restChips'),info=$('#restInfo');let active=0,inView=false,tm;
+  chips.innerHTML=C.rest.map((r,i)=>`<button class="chip${i?'':' is-on'}" role="tab" aria-selected="${!i}" data-i="${i}">${r.name}</button>`).join('');
+  const draw=i=>{const r=C.rest[i];info.innerHTML=`<h3 class="serif rest__name">${r.name}</h3><p class="rest__text">${r.text}</p><div class="rest__tags">${r.tags.map(t=>`<span>${t}</span>`).join('')}</div><dl class="rest__stats">${r.stats.map(([k,v])=>`<div><dt>${k}</dt><dd><span class="odo" aria-label="${v}">${odo(v)}</span></dd></div>`).join('')}</dl>`;spread(r.fan);requestAnimationFrame(()=>requestAnimationFrame(()=>roll(info,inView)))};
+  fanTabs.forEach(g=>g.style.transform='rotate(0deg)');draw(0);
+  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i===active)return;active=i;chips.querySelectorAll('button').forEach((x,k)=>{x.classList.toggle('is-on',k===i);x.setAttribute('aria-selected',String(k===i))});info.classList.add('is-swap');clearTimeout(tm);tm=setTimeout(()=>{draw(i);info.classList.remove('is-swap')},300)});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){inView=true;roll(info,true)}},{threshold:.3}).observe(info);
+}
+
+/* process: day counter + track */
+{
+  const ol=$('#steps');ol.innerHTML=C.steps.map(([d,h,p],i)=>`<li class="step${i?'':' is-on'}"><span class="step__n">${d}</span><h3>${h}</h3><p>${p}</p><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--bl"></i><i class="br br--br"></i></li>`).join('');
+  const track=$('#track');track.innerHTML+=C.steps.map((s,i)=>`<b style="left:${s[3]/5*100}%"></b>`).join('');const dots=[...track.querySelectorAll('b')];
+  const dayEl=$('#dayOdo');dayEl.innerHTML=odo('0');let cur=-1;const steps=[...ol.children];
+  const set=a=>{cur=a;steps.forEach((s,i)=>s.classList.toggle('is-on',i===a));const d=C.steps[a][3];dayEl.innerHTML=odo(String(d));requestAnimationFrame(()=>roll(dayEl,true));track.style.setProperty('--t',d/5);dots.forEach((b,i)=>b.classList.toggle('on',i<=a))};
+  set(0);
+  onFrame(()=>{const b=ol.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200)return;const mid=innerHeight*.5;let best=0,bd=1e9;steps.forEach((el,i)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur)set(best)});
+}
+
+/* turnaround */
+{
+  const ul=$('#tlist');let mode='std';
+  const draw=()=>{ul.innerHTML=`<li class="trow trow--head" aria-hidden="true"><span>Restoration</span><span>${mode==='std'?'Standard':'Rush'}</span><span>Material options</span></li>`+C.turn.map(([n,s,r,m])=>{const v=mode==='std'?s:r;const days=v===null?'<span class="trow__days na">Not available</span>':v===0?'<span class="trow__days">Same<small>day</small></span>':`<span class="trow__days"><span class="odo" aria-label="${v}">${odo(String(v).padStart(2,'0'))}</span><small>${v===1?'day':'days'}</small></span>`;return`<li class="trow"><span class="trow__name">${n}</span>${days}<span class="trow__mat">${m}</span></li>`}).join('');requestAnimationFrame(()=>requestAnimationFrame(()=>roll(ul,true)))};
+  draw();
+  $$('.mode .chip').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;$$('.mode .chip').forEach(x=>{x.classList.toggle('is-on',x===b);x.setAttribute('aria-checked',String(x===b))});draw()}));
+}
+
+/* closing */
+onFrame(()=>{$('#closeStage').style.setProperty('--end',clamp(pinP($('#close'))/.7).toFixed(3))});
+
+/* form: local only (concept site) */
+$('#f').addEventListener('submit',e=>{e.preventDefault();const st=$('#st');if(!$('#pn').value.trim()||!$('#yn').value.trim()||!/\S+@\S+\.\S+/.test($('#em').value)){st.textContent='Add your practice, your name and a valid email to request a collection.';return}
+  st.textContent=`Thanks. This is a concept site, so nothing was sent, but on a live site a technician would confirm your ${$('#rs').value.toLowerCase()} collection today.`});
+
+/* footer: Leeds clock + courier cut-off (15:00 UK, Mon to Fri) */
+{
+  const tz='Europe/London',f=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}),wd=new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short'});
+  const tick=()=>{const now=new Date(),s=f.format(now);$('#clk').textContent=s;const [h,m,sec]=s.split(':').map(Number),day=wd.format(now);
+    const weekday=!['Sat','Sun'].includes(day),left=(15*3600)-(h*3600+m*60+sec);
+    $('#cut').textContent=weekday&&left>0?`in ${String(Math.floor(left/3600)).padStart(2,'0')}:${String(Math.floor(left%3600/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`:(day==='Fri'&&left<=0)||day==='Sat'||day==='Sun'?'Monday, 15:00':'Tomorrow, 15:00'};
+  tick();setInterval(tick,1000);
+}
 </script>
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="crown.js"></script>
+<script type="module">
+import { createCrown } from './crown3d.js';
+const host=document.getElementById('crownStage');
+const crown=createCrown(host,{far:1});
+window.HCready&&window.HCready();
+if(!crown)host.classList.add('crown--static');
+else HC.onFrame(()=>{const wide=innerWidth>900;crown.far=HCintro.far;crown.orbit=HC.reduce?0:Math.min(1,(window.HChero||0)/.9);crown.shade=window.HCshade;crown.offsetX=wide?-2.6:0;crown.offsetY=wide?-0.35:-1.15;crown.dist=wide?9.5:Math.max(9.5,7/Math.max(.4,innerWidth/innerHeight));});
+</script>
 </body>
 </html>
