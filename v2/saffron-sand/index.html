@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saffron & Sand · Desert camp, Dubai (PixelWise concept)</title>
+<meta name="description" content="Concept site by PixelWise: a notched-hero layout over live 3D dunes for a fictional Dubai desert camp.">
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--bg:#F3ECE2;--ink:#2B1A2E;--accent:#2B1A2E;--on-accent:#F3ECE2;--sand:#C46A3A}
+.hero{position:relative;height:100svh;min-height:640px;padding:14px}
+.frame{position:relative;height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#2A1B33,#7A3B3A 45%,#E08A4C 75%,#F6C27A)}
+#dunes{position:absolute;inset:0;width:100%;height:100%}
+.tab{position:absolute;background:var(--bg);display:flex;align-items:center;z-index:3}
+.tab.tl{left:0;top:0;border-radius:0 0 28px 0;padding:18px 34px 18px 30px;gap:30px}
+.tab.tr{right:0;top:0;border-radius:0 0 0 28px;padding:12px 14px 12px 24px;gap:10px}
+.tab.bl{left:0;bottom:0;border-radius:0 32px 0 0;padding:22px 40px 22px 32px;gap:40px}
+.tab::before,.tab::after{content:"";position:absolute;width:28px;height:28px;background:radial-gradient(circle at 100% 100%,transparent 27px,var(--bg) 28px)}
+.tab.tl::after{right:-28px;top:0}.tab.tl::before{left:0;bottom:-28px}
+.tab.tr::after{left:-28px;top:0;transform:scaleX(-1)}.tab.tr::before{right:0;bottom:-28px;transform:scaleX(-1)}
+.tab.bl::after{left:0;top:-28px;transform:scaleY(-1)}.tab.bl::before{right:-28px;bottom:0;transform:scaleY(-1)}
+.brand{font-family:Arch;font-weight:700;letter-spacing:.04em}
+.nav a{font-size:15px;opacity:.8}.nav a:hover{opacity:1}
+.ic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.stat b{font-family:Arch;font-size:24px;display:block}.stat span{font-size:12.5px;opacity:.65}
+.h1{position:absolute;left:clamp(24px,5vw,72px);top:24%;color:#FFF4E6;font-size:clamp(44px,7.6vw,118px);text-shadow:0 2px 40px rgba(0,0,0,.25);z-index:2}
+.watch{position:absolute;left:clamp(24px,5vw,72px);top:calc(24% + clamp(150px,24vw,370px));color:#FFE9D2;display:flex;gap:12px;align-items:center;z-index:2}
+.glass{position:absolute;right:28px;bottom:28px;width:300px;border-radius:22px;background:rgba(43,26,46,.42);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);color:#FFF4E6;padding:20px;z-index:2}
+.glass .btn{width:100%;justify-content:center;margin-top:14px;background:transparent;border:1.5px solid #F3DCC6;color:#FFF4E6}
+.rail{position:absolute;right:46px;top:22%;height:30%;width:3px;background:rgba(255,255,255,.3);z-index:2}.rail i{position:absolute;left:0;top:0;width:3px;height:0;background:#FFF4E6}
+.statement{font-size:clamp(30px,4.6vw,66px);max-width:20ch}
+.night{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.sticky{position:sticky;top:12vh;height:76vh;border-radius:26px;overflow:hidden;background:#2B1A2E;color:#FFF4E6;display:grid;place-items:center}
+.sticky .ph{font-family:Arch;font-size:clamp(70px,10vw,150px);opacity:.12;position:absolute}
+.sticky .lbl{position:relative;font-size:24px;text-align:center;padding:30px}
+.step{min-height:60vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .4s}.step.on{opacity:1}
+.step h3{font-family:Arch;font-size:34px;letter-spacing:-.03em;margin-bottom:10px}.step .t{color:var(--sand);font-weight:700;margin-bottom:8px}
+.tents{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tent{border-radius:26px;padding:26px;min-height:300px;color:#FFF4E6;display:flex;flex-direction:column;justify-content:flex-end}
+.book{background:#2B1A2E;color:#F3ECE2;border-radius:32px;padding:clamp(40px,7vw,90px);display:flex;flex-wrap:wrap;gap:30px;align-items:end;justify-content:space-between}
+.book .btn{background:#F6C27A;color:#2B1A2E}
+@media (max-width:860px){.hero{height:calc(100svh - 64px)}.tab.tr .ic{display:none}.brand{font-size:14px}.tab.tl{padding:16px 22px}.tab.tl .nav{display:none}.tab.bl{gap:22px;padding:16px 22px}.glass{display:none}.rail{display:none}.night{grid-template-columns:1fr}.sticky{position:relative;top:0;height:46vh}.tents{grid-template-columns:1fr}.h1{top:20%}}
+</style></head><body>
+<header class="hero"><div class="frame">
+ <canvas id="dunes" aria-hidden="true"></canvas>
+ <div class="tab tl"><span class="brand">SAFFRON&amp;SAND</span><nav class="nav" style="display:flex;gap:26px"><a href="#night">Your night</a><a href="#tents">Tents</a><a href="#book">Dining</a></nav></div>
+ <div class="tab tr"><a class="ic" href="#" aria-label="Instagram">◎</a><a class="btn" href="#book">Book a night</a></div>
+ <h1 class="h1 disp">SLEEP WHERE<br>THE DUNES<br>GO QUIET</h1>
+ <a class="watch" href="#night"><span class="ic" style="border-color:#FFE9D2">▶</span>See a night at camp</a>
+ <div class="rail"><i id="rail"></i></div>
+ <aside class="glass"><b style="letter-spacing:.06em;font-size:14px">TONIGHT'S SKY</b><p style="font-size:14px;line-height:1.5;margin-top:8px;color:#F3DCC6" id="moon">Telescope session after dinner, 9 pm.</p><a class="btn" href="#night">See the evening plan</a></aside>
+ <div class="tab bl"><div class="stat"><b>45 min</b><span>from Downtown</span></div><div class="stat"><b>12</b><span>private tents</span></div><div class="stat"><b>Oct–Apr</b><span>season</span></div></div>
+</div></header>
+<main>
+<section class="sec wrap"><p class="eyebrow">THE IDEA</p><p class="statement disp lit">Twelve tents, no generators, and a sky dark enough to count the stars you came for.</p></section>
+<section class="sec wrap" id="night"><p class="eyebrow">YOUR NIGHT, HOUR BY HOUR</p>
+ <div class="night"><div class="sticky"><span class="ph" id="ph">16:30</span><p class="lbl" id="lbl">Pick-up from your hotel in a quiet 4×4.</p></div>
+ <div>
+  <div class="step" data-t="16:30" data-l="Pick-up from your hotel in a quiet 4×4."><p class="t">16:30</p><h3>Pick-up</h3><p>We collect you anywhere in Dubai. The drive out is the slow part on purpose.</p></div>
+  <div class="step" data-t="18:10" data-l="Sunset from the highest dune, with cardamom coffee."><p class="t">18:10</p><h3>Sunset on the ridge</h3><p>A short walk up the highest dune for the last light, with cardamom coffee and dates.</p></div>
+  <div class="step" data-t="20:00" data-l="Dinner cooked over coals, by lantern light."><p class="t">20:00</p><h3>Dinner by lantern</h3><p>Lamb ouzi and fire-roasted vegetables, cooked over coals. Vegetarian on request.</p></div>
+  <div class="step" data-t="21:00" data-l="Telescope session with our astronomer."><p class="t">21:00</p><h3>Telescope hour</h3><p>Our astronomer points out planets and the moon's craters. Tonight's sky is worked out from the date.</p></div>
+  <div class="step" data-t="06:20" data-l="Sunrise breakfast, then back to the city."><p class="t">06:20</p><h3>Sunrise</h3><p>Breakfast on the deck, then back in the city before 9.</p></div>
+ </div></div></section>
+<section class="sec wrap" id="tents"><p class="eyebrow">THE TENTS</p>
+ <div class="tents">
+  <article class="tent reveal" style="background:linear-gradient(170deg,#C98A55,#6E3420)"><h3 class="disp" style="font-size:30px">Dune tent</h3><p style="opacity:.85">For two · king bed · open-sky shower</p></article>
+  <article class="tent reveal" style="background:linear-gradient(170deg,#7A3B3A,#2B1A2E)"><h3 class="disp" style="font-size:30px">Family tent</h3><p style="opacity:.85">Up to four · two rooms · fire pit</p></article>
+  <article class="tent reveal" style="background:linear-gradient(170deg,#E9A55B,#A4522D)"><h3 class="disp" style="font-size:30px">Ridge suite</h3><p style="opacity:.85">For two · private deck · telescope</p></article>
+ </div></section>
+<section class="sec wrap" id="book"><div class="book reveal"><div><p class="eyebrow" style="opacity:.6">OPEN OCTOBER TO APRIL</p><h2 class="disp" style="font-size:clamp(36px,5vw,72px)">Book a night<br>under the dunes.</h2></div><a class="btn" href="#">Check dates</a></div></section>
+</main>
+<footer class="wrap">Saffron &amp; Sand is a fictional brand. Concept site by PixelWise Web Solutions.</footer>
+<script type="module">
+import * as THREE from '../../vendor/three.module.min.js';
+import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+reveals();lit();concept('Saffron & Sand');
+// moon phase (computed, real)
+const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14)/864e5,age=((Date.now()/864e5-ref)%syn+syn)%syn;
+const ph=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'][Math.floor((age/syn)*8+.5)%8];
+document.getElementById('moon').textContent=`${ph} tonight. Telescope session after dinner, 9 pm.`;
+// steps
+const steps=[...document.querySelectorAll('.step')];
+addEventListener('scroll',()=>{let best=null,bd=1e9;steps.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-innerHeight/2);if(d<bd){bd=d;best=s}});steps.forEach(s=>s.classList.toggle('on',s===best));if(best){ph_.textContent=best.dataset.t;lbl.textContent=best.dataset.l}
+ document.getElementById('rail').style.height=Math.min(100,scrollY/innerHeight*100)+'%'},{passive:true});
+const ph_=document.getElementById('ph'),lbl=document.getElementById('lbl');
+// WebGL dunes
+if(webglOK()){
+ const cv=document.getElementById('dunes');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xC77A4A,18,60);
+ const cam=new THREE.PerspectiveCamera(45,1,.1,200);
+ const g=new THREE.PlaneGeometry(120,80,180,120);g.rotateX(-Math.PI/2);
+ const pos=g.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,Math.sin(x*.18+z*.07)*1.6+Math.sin(x*.05-z*.13)*2.4+Math.sin(x*.4+z*.3)*.25)}g.computeVertexNormals();
+ const m=new THREE.MeshStandardMaterial({color:0xD08A52,roughness:.95,flatShading:false});const mesh=new THREE.Mesh(g,m);mesh.position.y=-4;sc.add(mesh);
+ sc.add(new THREE.HemisphereLight(0xFFC98A,0x3A1A24,.9));const sun=new THREE.DirectionalLight(0xFFB070,2.2);sun.position.set(-20,6,-30);sc.add(sun);
+ const sg=new THREE.Mesh(new THREE.CircleGeometry(3.2,48),new THREE.MeshBasicMaterial({color:0xFFE2A8,fog:false}));sg.position.set(10,3,-55);sc.add(sg);
+ const glow=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshBasicMaterial({color:0xFFC27A,transparent:true,opacity:.25,fog:false}));glow.position.set(10,3,-56);sc.add(glow);
+ let mx=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)},{passive:true});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ let cx=0;loop((t)=>{const p=Math.min(1,scrollY/innerHeight);cx+=(mx*3-cx)*.04;cam.position.set(cx,2.2-p*1.2,14-p*6+(reduce?0:Math.sin(t*.1)*.4));cam.lookAt(cx*.5,0,-20);sg.position.y=3-p*2.5;glow.position.y=sg.position.y;r.render(sc,cam)});
+}
+</script></body></html>
