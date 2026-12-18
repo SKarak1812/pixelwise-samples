@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo Dental · Business Bay (PixelWise concept)</title>
+<meta name="description" content="Concept site by PixelWise: a dock-hero layout with a 3D tooth for a fictional Dubai dental clinic.">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--bg:#F2EADF;--ink:#16313A;--accent:#16313A;--on-accent:#F2EADF;--sea:#6FA3A0}
+.hero{position:relative;height:100svh;min-height:680px;padding:14px}
+.frame{position:relative;height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#123540 0%,#1D4A52 45%,#6FA3A0 100%);color:#F2EADF}
+.bar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:24px;padding:22px clamp(18px,3vw,36px);z-index:4;font-size:14px}
+.bar b{font-family:Arch;letter-spacing:.08em;margin-right:auto}
+.bar .btn{background:#F2EADF;color:#16313A}
+#tooth{position:absolute;right:0;top:0;width:55%;height:100%}
+.copy{position:absolute;left:clamp(20px,5vw,72px);top:22%;max-width:520px;z-index:3}
+.copy h1{font-size:clamp(42px,5.6vw,86px)}
+.copy p{margin-top:18px;line-height:1.55;color:#CFE0DD;max-width:40ch}
+.dock{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;padding:12px;border-radius:28px;background:rgba(10,30,36,.45);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);z-index:4}
+.dock button{width:78px;height:70px;border-radius:18px;border:0;background:rgba(255,255,255,.1);color:#DDE8E6;font:inherit;font-size:12px;cursor:pointer;transition:width .3s cubic-bezier(.3,1.4,.5,1),height .3s cubic-bezier(.3,1.4,.5,1),background .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.dock button i{font-style:normal;font-size:20px}
+.dock button[aria-selected=true]{width:104px;height:92px;background:#F2EADF;color:#16313A;font-weight:700}
+.tip{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);background:#F2EADF;color:#16313A;border-radius:12px;padding:9px 14px;font-size:13.5px;z-index:4;white-space:nowrap;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.detail{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:18px 0 18px 54px;position:relative;border-bottom:1.5px solid #D8D0C4;line-height:1.5}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:18px;font-family:Arch;font-weight:700;color:var(--sea)}
+.card{border-radius:28px;background:#fff;padding:34px}
+.card .big{font-family:Arch;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em}
+.late{border-radius:32px;background:#16313A;color:#F2EADF;padding:clamp(36px,6vw,80px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+@media (max-width:860px){#tooth{width:100%;height:46%;top:8%;opacity:.95}.copy{top:auto;bottom:150px}.copy p{display:none}.dock{left:14px;right:14px;transform:none;bottom:14px;overflow-x:auto;justify-content:flex-start}.dock button{flex:none;width:68px;height:60px}.dock button[aria-selected=true]{width:86px;height:74px}.tip{display:none}.bar a:not(.btn){display:none}.detail{grid-template-columns:1fr}.hero{height:calc(100svh - 64px)}}
+</style></head><body>
+<header class="hero"><div class="frame">
+ <nav class="bar"><b>HALO DENTAL</b><a href="#detail">Treatments</a><a href="#late">Open late</a><a class="btn" href="#late">Book today</a></nav>
+ <canvas id="tooth" aria-label="3D tooth, turning slowly"></canvas>
+ <div class="copy"><h1 class="disp">Pick what your<br>smile needs.</h1><p>Tap a treatment in the dock to see how long it takes, what happens, and the next free slot. Open until 10 pm on weekdays in Business Bay.</p></div>
+ <div class="tip" id="tip" role="status"></div>
+ <div class="dock" role="tablist" aria-label="Treatments" id="dock"></div>
+</div></header>
+<main>
+<section class="sec wrap" id="detail"><div class="detail">
+ <div><p class="eyebrow" id="dEye">TREATMENT</p><h2 class="disp" style="font-size:clamp(34px,4.4vw,60px)" id="dTitle">Aligners</h2><ol class="steps" id="dSteps" style="margin-top:26px"></ol></div>
+ <div class="card reveal"><p class="eyebrow">TIME IN THE CHAIR</p><div class="big" id="dTime">45 min</div><p style="margin-top:18px;opacity:.75" id="dNote"></p><a class="btn" style="margin-top:24px" href="#late">Book this</a></div>
+</div></section>
+<section class="sec wrap"><p class="eyebrow">THE PROMISE</p><p class="disp lit" style="font-size:clamp(30px,4.4vw,62px);max-width:22ch">You see the plan, the time and the price before anyone picks up a tool.</p></section>
+<section class="sec wrap" id="late"><div class="late reveal"><div><p class="eyebrow" style="opacity:.6">OPEN UNTIL 10 PM, SUNDAY TO THURSDAY</p><h2 class="disp" style="font-size:clamp(34px,4.6vw,64px)">Come after work.</h2></div><a class="btn" style="background:#F2EADF;color:#16313A" href="#">See free slots</a></div></section>
+</main>
+<footer class="wrap">Halo Dental is a fictional brand. Concept site by PixelWise Web Solutions.</footer>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from '../../vendor/addons/RoomEnvironment.js';
+import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+reveals();lit();concept('Halo Dental');
+const T=[{n:'Check-up',i:'◎',m:30,steps:['A short chat about anything bothering you.','Full check and digital X-rays if needed.','Clean and polish by the hygienist.'],note:'Every six months is enough for most people.'},
+ {n:'Whitening',i:'✧',m:60,steps:['Shade check and gum protection.','Light-activated gel, three short rounds.','Take-home trays for touch-ups.'],note:'Up to a few shades lighter in one visit.'},
+ {n:'Aligners',i:'◐',m:45,steps:['3D scan of your teeth, no messy moulds.','See your finished smile on screen first.','Clear aligners ready in about two weeks.'],note:'Most treatments take six to twelve months.'},
+ {n:'Implants',i:'▲',m:90,steps:['CT scan and a written plan with the price.','Implant placed under local anaesthetic.','Crown fitted once it has healed.'],note:'Two to three visits over a few months.'},
+ {n:'Kids',i:'☺',m:30,steps:['A slow tour of the chair first.','Gentle check and fluoride varnish.','A sticker and a brushing chart to take home.'],note:'Children from age three.'}];
+const dock=document.getElementById('dock'),tip=document.getElementById('tip');
+function nextSlot(min){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Dubai'}));let d=new Date(now.getTime()+2*36e5);d.setMinutes(d.getMinutes()<30?30:60,0,0);const end=d.getHours()+min/60;if(d.getHours()<9){d.setHours(9,0)}if(end>22||d.getDay()===5){do{d.setDate(d.getDate()+1)}while(d.getDay()===5);d.setHours(9,0)}
+ const today=d.toDateString()===now.toDateString();return (today?'today ':d.toLocaleDateString('en-GB',{weekday:'short'})+' ')+d.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true})}
+let cur=2;
+function pick(i,focus){cur=i;[...dock.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});if(focus)dock.children[i].focus();
+ const t=T[i];tip.textContent=`${t.n} · ${t.m} min · next free slot ${nextSlot(t.m)}`;dEye.textContent='TREATMENT '+String(i+1).padStart(2,'0');dTitle.textContent=t.n;dTime.textContent=t.m+' min';dNote.textContent=t.note;dSteps.innerHTML=t.steps.map(s=>`<li>${s}</li>`).join('');}
+T.forEach((t,i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML=`<i aria-hidden="true">${t.i}</i>${t.n}`;b.addEventListener('click',()=>pick(i));b.addEventListener('mouseenter',()=>pick(i));dock.appendChild(b)});
+dock.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){pick((cur+1)%5,1)}if(e.key==='ArrowLeft'){pick((cur+4)%5,1)}});
+pick(2);
+if(webglOK()){
+ const cv=document.getElementById('tooth');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;
+ const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+ const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,9);
+ const m=new THREE.MeshPhysicalMaterial({color:0xF7F4EE,roughness:.18,clearcoat:1,clearcoatRoughness:.08,sheen:.6,sheenColor:new THREE.Color(0xBFE3E0)});
+ const tooth=new THREE.Group();
+ const cg=new THREE.SphereGeometry(1,128,96);const p=cg.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;const top=Math.max(0,y);
+  const cusp=Math.pow(Math.max(0,Math.cos(x*2.6)*Math.cos(z*2.6)),2)*.22;
+  y=y>0?y*.62+cusp*top*1.4-.08*Math.pow(1-Math.abs(x),2)*top:y*.55;x*=1.12;z*=.98;p.setXYZ(i,x,y,z)}
+ cg.computeVertexNormals();tooth.add(new THREE.Mesh(cg,m));
+ for(const s of [-1,1]){const rg=new THREE.CylinderGeometry(.36,.08,1.7,48,16);const rp=rg.attributes.position;for(let i=0;i<rp.count;i++){v.fromBufferAttribute(rp,i);const t=(.85-v.y)/1.7;v.x+=s*t*t*.18;rp.setXYZ(i,v.x,v.y,v.z)}rg.computeVertexNormals();
+  const root=new THREE.Mesh(rg,m);root.position.set(s*.46,-1.15,0);root.rotation.z=s*.12;tooth.add(root);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(.08,24,16),m);cap.position.set(s*(.46+.1+.2),-2.0,0);}
+ tooth.scale.setScalar(.85);tooth.position.y=.55;sc.add(tooth);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(1.75,.015,8,160),new THREE.MeshBasicMaterial({color:0xF2EADF,transparent:true,opacity:.5}));halo.rotation.x=Math.PI/2.4;halo.position.y=.2;sc.add(halo);
+ sc.add(new THREE.DirectionalLight(0xffffff,1.3).translateX(2).translateY(3).translateZ(4));
+ let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ loop((t)=>{tooth.rotation.y=(reduce?0:t*.35)+mx*.6;tooth.rotation.z=.12;tooth.position.y=.55+(reduce?0:Math.sin(t*1.1)*.08);halo.rotation.z=t*.2;r.render(sc,cam)});
+}
+</script></body></html>
