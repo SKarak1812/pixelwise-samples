@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Kohl · Colour salon, Jumeirah (PixelWise concept)</title>
+<meta name="description" content="Concept site by PixelWise: an editorial 60/40 split with a live hair-colour sculpture for a fictional Jumeirah salon.">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--bg:#F6EDE4;--ink:#3A1F25;--accent:#3A1F25;--on-accent:#F6EDE4;--rose:#B06A6A}
+.split{display:grid;grid-template-columns:1.5fr 1fr;min-height:100svh;padding:16px;gap:0}
+.art{position:relative;border-radius:26px;overflow:hidden;background:radial-gradient(70% 70% at 50% 45%,#E9C9B4,#B07A63 60%,#5E3A3A)}
+#blob{position:absolute;inset:0;width:100%;height:100%}
+.who{position:absolute;left:26px;bottom:26px;color:#FFF1E6}
+.side{position:relative;padding:24px 10px 30px 34px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:20px;font-size:14px;white-space:nowrap}
+.top b{font-family:Arch;letter-spacing:.08em}
+.top .btn{margin-left:auto;padding:.6em 1.1em}
+.h1{position:relative;margin-left:-38%;margin-top:9vh;font-size:clamp(54px,7.4vw,120px);line-height:.95;z-index:2;color:var(--ink)}
+.h1 span{display:block}.h1 span:nth-child(2){padding-left:1.2em}.h1 span:nth-child(3){padding-left:2.4em}
+.h1 .hl{background:var(--bg);padding:0 .12em;margin-left:-.12em;border-radius:6px;width:max-content}
+.shades{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.shade{width:46px;height:46px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px #C9B3AA;cursor:pointer}
+.shade[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.menu{border-top:1.5px solid #D9C6BC}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:30px;align-items:baseline;padding:26px 6px;border-bottom:1.5px solid #D9C6BC;font-size:clamp(22px,2.6vw,36px);cursor:default;transition:padding .3s,color .3s}
+.row:hover{padding-left:20px;color:var(--rose)}
+.row small{font-size:15px;opacity:.65}
+.peek{position:fixed;left:0;top:0;width:220px;height:280px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .25s;z-index:20;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{border:1.5px solid var(--ink);background:transparent;border-radius:99px;padding:10px 18px;font:inherit;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bookbox{background:#3A1F25;color:var(--bg);border-radius:32px;padding:clamp(36px,6vw,80px)}
+.bookbox .chips button{border-color:#E7CFC2;color:var(--bg)}.bookbox .chips button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+@media (max-width:900px){.split{grid-template-columns:1fr}.art{height:62vh}.h1{margin-left:0;margin-top:-90px}.side{padding:20px 6px}.top{position:absolute;top:-62vh;left:16px;right:16px;color:#fff;padding-top:16px}.top a:not(.btn){display:none}}
+</style></head><body>
+<header class="split">
+ <div class="art"><canvas id="blob" aria-hidden="true"></canvas><div class="who"><b>Senior colourist</b><div style="font-size:13px;opacity:.85">Book with Leena</div></div></div>
+ <div class="side">
+  <nav class="top"><b>MAISON KOHL</b><a href="#menu">Colour</a><a href="#menu">Brows</a><a href="#book">Bridal</a><a class="btn" href="#book">Book</a></nav>
+  <h1 class="h1 serif"><span class="hl">Colour</span><span>that grows</span><span>out softly.</span></h1>
+  <p style="max-width:34ch;line-height:1.55;margin-top:26px;color:#5E474A">Lived-in colour, brows and bridal styling in Jumeirah 1. A women-only studio with six chairs.</p>
+  <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap"><a class="btn" href="#book">Book a consult</a><a class="btn ghost" href="#menu">See the colour menu</a></div>
+  <div class="shades" role="group" aria-label="Try a shade on the sculpture" style="margin-top:34px">
+   <button class="shade" aria-pressed="true" aria-label="Espresso" data-c="#3A2320,#8A5A44" style="background:linear-gradient(135deg,#3A2320,#8A5A44)"></button>
+   <button class="shade" aria-pressed="false" aria-label="Honey balayage" data-c="#6B4226,#E0B070" style="background:linear-gradient(135deg,#6B4226,#E0B070)"></button>
+   <button class="shade" aria-pressed="false" aria-label="Copper" data-c="#5E2614,#D0703A" style="background:linear-gradient(135deg,#5E2614,#D0703A)"></button>
+   <button class="shade" aria-pressed="false" aria-label="Ash rose" data-c="#5A3A44,#D8A9B0" style="background:linear-gradient(135deg,#5A3A44,#D8A9B0)"></button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="sec wrap"><p class="eyebrow">HOW WE WORK</p><p class="disp lit" style="font-size:clamp(30px,4.4vw,62px);max-width:22ch">We colour for the day it grows out, not the day you leave the chair.</p></section>
+<section class="sec wrap" id="menu"><p class="eyebrow">THE COLOUR MENU</p><div class="menu">
+ <div class="row" data-c="#6B4226,#E0B070"><span class="serif">Lived-in balayage</span><small>3 hrs</small><small>Consult first</small></div>
+ <div class="row" data-c="#3A2320,#8A5A44"><span class="serif">Gloss &amp; tone</span><small>45 min</small><small>Walk-in</small></div>
+ <div class="row" data-c="#5E2614,#D0703A"><span class="serif">Copper refresh</span><small>90 min</small><small>Consult first</small></div>
+ <div class="row" data-c="#5A3A44,#D8A9B0"><span class="serif">Brow lamination</span><small>40 min</small><small>Walk-in</small></div>
+</div></section>
+<section class="sec wrap" id="book"><div class="bookbox reveal"><p class="eyebrow" style="opacity:.6">BOOK A CONSULT</p><h2 class="serif" style="font-size:clamp(40px,5.4vw,80px);line-height:1">Who would you<br>like to see?</h2>
+ <div class="chips" style="margin:28px 0" role="group" aria-label="Stylist"><button aria-pressed="true">Leena · colour</button><button aria-pressed="false">Mariam · brows</button><button aria-pressed="false">Sofia · bridal</button></div>
+ <a class="btn" style="background:#E7CFC2;color:var(--ink)" href="#">See free times</a></div></section>
+</main>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<footer class="wrap">Maison Kohl is a fictional brand. Concept site by PixelWise Web Solutions.</footer>
+<script type="module">
+import * as THREE from 'three';
+import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+reveals();lit();concept('Maison Kohl');
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const peek=document.getElementById('peek');let px=0,py=0,tx=0,ty=0;
+document.querySelectorAll('.row').forEach(r=>{r.addEventListener('mouseenter',()=>{const [a,b]=r.dataset.c.split(',');peek.style.background=`radial-gradient(80% 60% at 50% 30%,${b},${a})`;peek.style.opacity=1});r.addEventListener('mouseleave',()=>peek.style.opacity=0)});
+addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-140},{passive:true});
+let colA=new THREE.Color('#3A2320'),colB=new THREE.Color('#8A5A44'),tA=colA.clone(),tB=colB.clone();
+document.querySelectorAll('.shade').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.shade').forEach(x=>x.setAttribute('aria-pressed',x===s));const [a,b]=s.dataset.c.split(',');tA.set(a);tB.set(b)}));
+if(webglOK()){
+ const cv=document.getElementById('blob');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.6;
+ const u={t:{value:0},a:{value:colA},b:{value:colB},m:{value:new THREE.Vector2()}};
+ const mat=new THREE.ShaderMaterial({uniforms:u,vertexShader:`uniform float t;uniform vec2 m;varying vec3 vN;varying float vH;
+ float n(vec3 p){return sin(p.x*2.1+t)*sin(p.y*2.7+t*.8)*sin(p.z*2.3+t*1.1);}
+ void main(){vec3 p=position;float d=n(p*1.3)*.22+n(p*3.1+2.)*.06;p+=normal*d;p.x+=m.x*.15*p.y;vH=p.y;vN=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+ fragmentShader:`uniform vec3 a;uniform vec3 b;varying vec3 vN;varying float vH;
+ void main(){vec3 n=normalize(vN);float l=clamp(dot(n,normalize(vec3(.5,.8,.6))),0.,1.);float s=pow(max(0.,dot(reflect(-normalize(vec3(.5,.8,.6)),n),vec3(0,0,1))),24.);
+ vec3 c=mix(a,b,smoothstep(-1.2,1.3,vH));c*=.7+.6*l;float st=pow(max(0.,sin(vH*14.+n.x*6.)),8.)*.12;c+=st*b;c+=s*.55*vec3(1.,.92,.82);float rim=pow(1.-max(0.,n.z),2.2);c+=rim*.35*b;gl_FragColor=vec4(c,1.);}`});
+ const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,64),mat);mesh.scale.set(.78,1.08,.78);sc.add(mesh);
+ let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+ loop((t,dt)=>{u.t.value=reduce?0:t*.6;colA.lerp(tA,.06);colB.lerp(tB,.06);u.m.value.x+=(mx-u.m.value.x)*.05;mesh.rotation.y=reduce?0:t*.15;r.render(sc,cam);
+  px+=(tx-px)*.12;py+=(ty-py)*.12;peek.style.transform=`translate(${px}px,${py}px) rotate(${(tx-px)*.03}deg)`});
+}
+</script></body></html>
