@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Saffron & Sand · Desert camp, Dubai (PixelWise concept)</title>
 <meta name="description" content="Concept site by PixelWise: a notched-hero layout over live 3D dunes for a fictional Dubai desert camp.">
-<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit.css?v=2">
 <style>
 :root{--bg:#F3ECE2;--ink:#2B1A2E;--accent:#2B1A2E;--on-accent:#F3ECE2;--sand:#C46A3A}
 .hero{position:relative;height:100svh;min-height:640px;padding:14px}
@@ -21,7 +21,7 @@
 .stat b{font-family:Arch;font-size:24px;display:block}.stat span{font-size:12.5px;opacity:.65}
 .h1{position:absolute;left:clamp(24px,5vw,72px);top:24%;color:#FFF4E6;font-size:clamp(44px,7.6vw,118px);text-shadow:0 2px 40px rgba(0,0,0,.25);z-index:2}
 .watch{position:absolute;left:clamp(24px,5vw,72px);top:calc(24% + clamp(150px,24vw,370px));color:#FFE9D2;display:flex;gap:12px;align-items:center;z-index:2}
-.glass{position:absolute;right:28px;bottom:28px;width:300px;border-radius:22px;background:rgba(43,26,46,.42);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);color:#FFF4E6;padding:20px;z-index:2}
+.glass{position:absolute;right:28px;bottom:28px;width:300px;border-radius:22px;background:rgba(43,26,46,.68);border:1px solid rgba(255,255,255,.25);color:#FFF4E6;padding:20px;z-index:2}
 .glass .btn{width:100%;justify-content:center;margin-top:14px;background:transparent;border:1.5px solid #F3DCC6;color:#FFF4E6}
 .rail{position:absolute;right:46px;top:22%;height:30%;width:3px;background:rgba(255,255,255,.3);z-index:2}.rail i{position:absolute;left:0;top:0;width:3px;height:0;background:#FFF4E6}
 .statement{font-size:clamp(30px,4.6vw,66px);max-width:20ch}
@@ -69,7 +69,7 @@
 <footer class="wrap">Saffron &amp; Sand is a fictional brand. Concept site by PixelWise Web Solutions.</footer>
 <script type="module">
 import * as THREE from '../../vendor/three.module.min.js';
-import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+import {reveals,lit,concept,reduce,webglOK,loop,gate} from '../kit.js?v=2';
 reveals();lit();concept('Saffron & Sand');
 // moon phase (computed, real)
 const syn=29.530588853,ref=Date.UTC(2000,0,6,18,14)/864e5,age=((Date.now()/864e5-ref)%syn+syn)%syn;
@@ -82,10 +82,10 @@ addEventListener('scroll',()=>{let best=null,bd=1e9;steps.forEach(s=>{const r=s.
 const ph_=document.getElementById('ph'),lbl=document.getElementById('lbl');
 // WebGL dunes
 if(webglOK()){
- const cv=document.getElementById('dunes');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const cv=document.getElementById('dunes');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const G=gate(r,cv);
  const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xC77A4A,18,60);
  const cam=new THREE.PerspectiveCamera(45,1,.1,200);
- const g=new THREE.PlaneGeometry(120,80,180,120);g.rotateX(-Math.PI/2);
+ const g=new THREE.PlaneGeometry(120,80,120,80);g.rotateX(-Math.PI/2);
  const pos=g.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);pos.setY(i,Math.sin(x*.18+z*.07)*1.6+Math.sin(x*.05-z*.13)*2.4+Math.sin(x*.4+z*.3)*.25)}g.computeVertexNormals();
  const m=new THREE.MeshStandardMaterial({color:0xD08A52,roughness:.95,flatShading:false});const mesh=new THREE.Mesh(g,m);mesh.position.y=-4;sc.add(mesh);
  sc.add(new THREE.HemisphereLight(0xFFC98A,0x3A1A24,.9));const sun=new THREE.DirectionalLight(0xFFB070,2.2);sun.position.set(-20,6,-30);sc.add(sun);
@@ -93,6 +93,6 @@ if(webglOK()){
  const glow=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshBasicMaterial({color:0xFFC27A,transparent:true,opacity:.25,fog:false}));glow.position.set(10,3,-56);sc.add(glow);
  let mx=0;addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)},{passive:true});
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
- let cx=0;loop((t)=>{const p=Math.min(1,scrollY/innerHeight);cx+=(mx*3-cx)*.04;cam.position.set(cx,2.2-p*1.2,14-p*6+(reduce?0:Math.sin(t*.1)*.4));cam.lookAt(cx*.5,0,-20);sg.position.y=3-p*2.5;glow.position.y=sg.position.y;r.render(sc,cam)});
+ let cx=0;loop((t)=>{const p=Math.min(1,scrollY/innerHeight);cx+=(mx*3-cx)*.04;cam.position.set(cx,2.2-p*1.2,14-p*6+(reduce?0:Math.sin(t*.1)*.4));cam.lookAt(cx*.5,0,-20);sg.position.y=3-p*2.5;glow.position.y=sg.position.y;if(G())r.render(sc,cam)});
 }
 </script></body></html>
