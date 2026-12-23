@@ -2,7 +2,7 @@
 <title>Maison Kohl · Colour salon, Jumeirah (PixelWise concept)</title>
 <meta name="description" content="Concept site by PixelWise: an editorial 60/40 split with a live hair-colour sculpture for a fictional Jumeirah salon.">
 <script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
-<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit.css?v=2">
 <style>
 :root{--bg:#F6EDE4;--ink:#3A1F25;--accent:#3A1F25;--on-accent:#F6EDE4;--rose:#B06A6A}
 .split{display:grid;grid-template-columns:1.5fr 1fr;min-height:100svh;padding:16px;gap:0}
@@ -61,7 +61,7 @@
 <footer class="wrap">Maison Kohl is a fictional brand. Concept site by PixelWise Web Solutions.</footer>
 <script type="module">
 import * as THREE from 'three';
-import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+import {reveals,lit,concept,reduce,webglOK,loop,gate} from '../kit.js?v=2';
 reveals();lit();concept('Maison Kohl');
 document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
 const peek=document.getElementById('peek');let px=0,py=0,tx=0,ty=0;
@@ -70,7 +70,7 @@ addEventListener('pointermove',e=>{tx=e.clientX+24;ty=e.clientY-140},{passive:tr
 let colA=new THREE.Color('#3A2320'),colB=new THREE.Color('#8A5A44'),tA=colA.clone(),tB=colB.clone();
 document.querySelectorAll('.shade').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.shade').forEach(x=>x.setAttribute('aria-pressed',x===s));const [a,b]=s.dataset.c.split(',');tA.set(a);tB.set(b)}));
 if(webglOK()){
- const cv=document.getElementById('blob');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const cv=document.getElementById('blob');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const G=gate(r,cv);
  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=7.6;
  const u={t:{value:0},a:{value:colA},b:{value:colB},m:{value:new THREE.Vector2()}};
  const mat=new THREE.ShaderMaterial({uniforms:u,vertexShader:`uniform float t;uniform vec2 m;varying vec3 vN;varying float vH;
@@ -79,10 +79,10 @@ if(webglOK()){
  fragmentShader:`uniform vec3 a;uniform vec3 b;varying vec3 vN;varying float vH;
  void main(){vec3 n=normalize(vN);float l=clamp(dot(n,normalize(vec3(.5,.8,.6))),0.,1.);float s=pow(max(0.,dot(reflect(-normalize(vec3(.5,.8,.6)),n),vec3(0,0,1))),24.);
  vec3 c=mix(a,b,smoothstep(-1.2,1.3,vH));c*=.7+.6*l;float st=pow(max(0.,sin(vH*14.+n.x*6.)),8.)*.12;c+=st*b;c+=s*.55*vec3(1.,.92,.82);float rim=pow(1.-max(0.,n.z),2.2);c+=rim*.35*b;gl_FragColor=vec4(c,1.);}`});
- const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,64),mat);mesh.scale.set(.78,1.08,.78);sc.add(mesh);
+ const mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(1.5,32),mat);mesh.scale.set(.78,1.08,.78);sc.add(mesh);
  let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
- loop((t,dt)=>{u.t.value=reduce?0:t*.6;colA.lerp(tA,.06);colB.lerp(tB,.06);u.m.value.x+=(mx-u.m.value.x)*.05;mesh.rotation.y=reduce?0:t*.15;r.render(sc,cam);
+ loop((t,dt)=>{u.t.value=reduce?0:t*.6;colA.lerp(tA,.06);colB.lerp(tB,.06);u.m.value.x+=(mx-u.m.value.x)*.05;mesh.rotation.y=reduce?0:t*.15;if(G())r.render(sc,cam);
   px+=(tx-px)*.12;py+=(ty-py)*.12;peek.style.transform=`translate(${px}px,${py}px) rotate(${(tx-px)*.03}deg)`});
 }
 </script></body></html>
