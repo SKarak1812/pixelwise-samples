@@ -2,7 +2,7 @@
 <title>Halo Dental · Business Bay (PixelWise concept)</title>
 <meta name="description" content="Concept site by PixelWise: a dock-hero layout with a 3D tooth for a fictional Dubai dental clinic.">
 <script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
-<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit.css?v=2">
 <style>
 :root{--bg:#F2EADF;--ink:#16313A;--accent:#16313A;--on-accent:#F2EADF;--sea:#6FA3A0}
 .hero{position:relative;height:100svh;min-height:680px;padding:14px}
@@ -14,7 +14,7 @@
 .copy{position:absolute;left:clamp(20px,5vw,72px);top:22%;max-width:520px;z-index:3}
 .copy h1{font-size:clamp(42px,5.6vw,86px)}
 .copy p{margin-top:18px;line-height:1.55;color:#CFE0DD;max-width:40ch}
-.dock{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;padding:12px;border-radius:28px;background:rgba(10,30,36,.45);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);z-index:4}
+.dock{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;padding:12px;border-radius:28px;background:rgba(10,30,36,.72);border:1px solid rgba(255,255,255,.2);z-index:4}
 .dock button{width:78px;height:70px;border-radius:18px;border:0;background:rgba(255,255,255,.1);color:#DDE8E6;font:inherit;font-size:12px;cursor:pointer;transition:width .3s cubic-bezier(.3,1.4,.5,1),height .3s cubic-bezier(.3,1.4,.5,1),background .25s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .dock button i{font-style:normal;font-size:20px}
 .dock button[aria-selected=true]{width:104px;height:92px;background:#F2EADF;color:#16313A;font-weight:700}
@@ -47,7 +47,7 @@
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from '../../vendor/addons/RoomEnvironment.js';
-import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+import {reveals,lit,concept,reduce,webglOK,loop,gate} from '../kit.js?v=2';
 reveals();lit();concept('Halo Dental');
 const T=[{n:'Check-up',i:'◎',m:30,steps:['A short chat about anything bothering you.','Full check and digital X-rays if needed.','Clean and polish by the hygienist.'],note:'Every six months is enough for most people.'},
  {n:'Whitening',i:'✧',m:60,steps:['Shade check and gum protection.','Light-activated gel, three short rounds.','Take-home trays for touch-ups.'],note:'Up to a few shades lighter in one visit.'},
@@ -64,12 +64,12 @@ T.forEach((t,i)=>{const b=document.createElement('button');b.role='tab';b.innerH
 dock.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){pick((cur+1)%5,1)}if(e.key==='ArrowLeft'){pick((cur+4)%5,1)}});
 pick(2);
 if(webglOK()){
- const cv=document.getElementById('tooth');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;
+ const cv=document.getElementById('tooth');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const G=gate(r,cv);r.toneMapping=THREE.ACESFilmicToneMapping;
  const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,9);
- const m=new THREE.MeshPhysicalMaterial({color:0xF7F4EE,roughness:.18,clearcoat:1,clearcoatRoughness:.08,sheen:.6,sheenColor:new THREE.Color(0xBFE3E0)});
+ const m=new THREE.MeshStandardMaterial({color:0xF7F4EE,roughness:.14});
  const tooth=new THREE.Group();
- const cg=new THREE.SphereGeometry(1,128,96);const p=cg.attributes.position,v=new THREE.Vector3();
+ const cg=new THREE.SphereGeometry(1,64,48);const p=cg.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let {x,y,z}=v;const top=Math.max(0,y);
   const cusp=Math.pow(Math.max(0,Math.cos(x*2.6)*Math.cos(z*2.6)),2)*.22;
   y=y>0?y*.62+cusp*top*1.4-.08*Math.pow(1-Math.abs(x),2)*top:y*.55;x*=1.12;z*=.98;p.setXYZ(i,x,y,z)}
@@ -82,6 +82,6 @@ if(webglOK()){
  sc.add(new THREE.DirectionalLight(0xffffff,1.3).translateX(2).translateY(3).translateZ(4));
  let mx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5},{passive:true});
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
- loop((t)=>{tooth.rotation.y=(reduce?0:t*.35)+mx*.6;tooth.rotation.z=.12;tooth.position.y=.55+(reduce?0:Math.sin(t*1.1)*.08);halo.rotation.z=t*.2;r.render(sc,cam)});
+ loop((t)=>{tooth.rotation.y=(reduce?0:t*.35)+mx*.6;tooth.rotation.z=.12;tooth.position.y=.55+(reduce?0:Math.sin(t*1.1)*.08);halo.rotation.z=t*.2;if(G())r.render(sc,cam)});
 }
 </script></body></html>
