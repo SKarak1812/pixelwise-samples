@@ -2,7 +2,7 @@
 <title>Monsoon Atelier · Petrichor (PixelWise concept)</title>
 <meta name="description" content="Concept site by PixelWise: a bento-shelf layout with a 360° perfume bottle for a fictional perfume house.">
 <script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script>
-<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../kit.css?v=2">
 <style>
 :root{--bg:#F2EADF;--ink:#2A1B2E;--accent:#2A1B2E;--on-accent:#F2EADF;--gold:#C9A15A}
 .shelf{display:grid;grid-template-columns:minmax(320px,.42fr) 1fr;gap:16px;padding:16px;height:100svh;min-height:680px}
@@ -67,7 +67,7 @@
 <script type="module">
 import * as THREE from 'three';
 import {RoomEnvironment} from '../../vendor/addons/RoomEnvironment.js';
-import {reveals,lit,concept,reduce,webglOK,loop} from '../kit.js';
+import {reveals,lit,concept,reduce,webglOK,loop,gate} from '../kit.js?v=2';
 reveals();lit();concept('Monsoon Atelier');
 const S=[{n:'Petrichor',t:'Scent,<br>Made After<br>Rain.',d:'Small-batch perfumes built from the smells of the first monsoon shower.',c:0xB9772F,glow:'#7B5640',notes:['Wet earth','Jasmine','Vetiver'],tag:'● Notes: wet earth, jasmine'},
  {n:'Vetiver Hour',t:'Green,<br>Like a Wet<br>Garden.',d:'Cut grass, vetiver root and a little smoke, for the late-evening walk home.',c:0x6E8F7E,glow:'#4E6B60',notes:['Cut grass','Fig leaf','Vetiver'],tag:'● Notes: cut grass, fig leaf'},
@@ -79,7 +79,7 @@ function pick(i){cur=i;const s=S[i];document.querySelectorAll('[role=tab]').forE
 document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.i)));
 document.querySelectorAll('[role=tablist]').forEach(l=>l.addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();pick((cur+(e.key=='ArrowDown'||e.key=='ArrowRight'?1:2))%3);l.querySelector(`[data-i="${cur}"]`).focus()}}));
 if(webglOK()){
- const cv=document.getElementById('bottle');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.toneMapping=THREE.ACESFilmicToneMapping;
+ const cv=document.getElementById('bottle');const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});const G=gate(r,cv);r.toneMapping=THREE.ACESFilmicToneMapping;
  const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
  const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,.4,8.6);cam.lookAt(0,.25,0);
  const rb=(w,h,d,r_)=>{const s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+r_,-y);s.lineTo(x-r_,-y);s.quadraticCurveTo(x,-y,x,-y+r_);s.lineTo(x,y-r_);s.quadraticCurveTo(x,y,x-r_,y);s.lineTo(-x+r_,y);s.quadraticCurveTo(-x,y,-x,y-r_);s.lineTo(-x,-y+r_);s.quadraticCurveTo(-x,-y,-x+r_,-y);const g=new THREE.ExtrudeGeometry(s,{depth:d-2*r_*.6,bevelEnabled:true,bevelThickness:r_*.6,bevelSize:r_*.6,bevelSegments:6,curveSegments:10});g.center();return g};
@@ -98,6 +98,6 @@ if(webglOK()){
  cv.addEventListener('pointerup',()=>{drag=false;cv.style.cursor='grab'});
  let lastY=scrollY;addEventListener('scroll',()=>{rot+=(scrollY-lastY)*.004;lastY=scrollY},{passive:true});
  const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.8?10.5:8.6;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
- loop((t,dt)=>{if(!drag){rot+=vel*dt;vel+=((reduce?0:.25)-vel)*Math.min(1,dt*1.5)}g.rotation.y=rot;g.position.y=reduce?0:Math.sin(t*1.2)*.05;r.render(sc,cam)});
+ loop((t,dt)=>{if(!drag){rot+=vel*dt;vel+=((reduce?0:.25)-vel)*Math.min(1,dt*1.5)}g.rotation.y=rot;g.position.y=reduce?0:Math.sin(t*1.2)*.05;if(G())r.render(sc,cam)});
 }
 </script></body></html>
